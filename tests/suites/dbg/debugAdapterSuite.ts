@@ -10,6 +10,7 @@ import * as vscode from "vscode";
 import { CSpyLaunchRequestArguments } from "../../../src/dap/cspyDebug";
 import { DebugClient } from "@vscode/debugadapter-testsupport";
 import { DebugProtocol } from "@vscode/debugprotocol";
+import { ThriftServiceRegistryProcess } from "iar-vsc-common/thrift/thriftServiceRegistryProcess";
 
 export const ADAPTER_PORT = 4711;
 
@@ -58,8 +59,11 @@ export function debugAdapterSuite(title: string, runner: DebugAdapterSuiteRunner
                 Assert.fail("No debugger is available.");
             }
 
-            // For some reason DebugClient isnt able to start the adapter itself, so start it manually as a tcp server
-            debugAdapter = spawn("node", [Path.join(__dirname, "../../../src/dap/debugAdapter.js"), `--server=${ADAPTER_PORT}`]);
+            // For some reason DebugClient isnt able to start the adapter itself, so start it manually as a tcp server.
+            // Enable crash-on-hang so that a hung CSpyServer is killed in a way that produces a crashpad dump,.
+            debugAdapter = spawn("node", [Path.join(__dirname, "../../../src/dap/debugAdapter.js"), `--server=${ADAPTER_PORT}`], {
+                env: { ...process.env, [ThriftServiceRegistryProcess.CRASH_ON_HANG_ENV]: "1" },
+            });
             debugAdapter.stdout?.on("data", dat => {
                 console.log("OUT: " + dat.toString().replace(/^\s+|\s+$/g, ""));
             });
