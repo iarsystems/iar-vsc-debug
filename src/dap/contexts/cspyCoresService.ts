@@ -38,6 +38,7 @@ export class CSpyCoresService implements Disposable.Disposable {
     }
 
     private readonly mutex = new Mutex();
+    private actionsAffectAllCores: boolean | undefined = undefined;
 
     private constructor(
         private readonly coresWindow: ListWindowClient | undefined,
@@ -87,7 +88,11 @@ export class CSpyCoresService implements Disposable.Disposable {
     }
 
     private async setActionsAffectAllCores(actionsAffectAllCores: boolean) {
-        // TODO: cache state to avoid doing this every time
+        if (this.actionsAffectAllCores === actionsAffectAllCores) {
+            return;
+        }
+        this.actionsAffectAllCores = actionsAffectAllCores;
+
         if (this.coresWindow) {
             const contextmenu = await this.coresWindow?.getContextMenu(new Int64(0), 0);
             const targetText = actionsAffectAllCores ? "affect all" : "affect current";
@@ -96,6 +101,9 @@ export class CSpyCoresService implements Disposable.Disposable {
                 throw new Error("Could not find context menu item for setting multicore run/step behaviour");
             }
             await this.coresWindow?.clickContextMenu(targetItem.command);
+            // The kernel can hang if the click above arrives while it's starting/stepping.
+            // Make sure it has time to arrive and be handled before returning.
+            await new Promise(resolve => setTimeout(resolve, 100));
         }
     }
 }
