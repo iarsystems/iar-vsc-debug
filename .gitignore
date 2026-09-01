@@ -10,3 +10,4 @@ runtime.log
 outdebug_adapter.log
 package-lock.json
 .vscode-test/
+iar-vsc-debug.sbom.json
