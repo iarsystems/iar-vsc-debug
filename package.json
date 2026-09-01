@@ -56,6 +56,7 @@
 		"xmlbuilder2": "^4.0.3"
 	},
 	"devDependencies": {
+		"@cyclonedx/cyclonedx-npm": "^6.0.1",
 		"@eslint/js": "^10.0.0",
 		"@testing-library/dom": "^10.3.2",
 		"@testing-library/user-event": "^14.5.2",
@@ -106,7 +107,8 @@
 		"webview-tests-compile": "cp ./webviews/listwindow/thrift ./out/webviews/listwindow/thrift -r && npm run test-compile",
 		"webview-tests": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js",
 		"webview-tests-junit": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js --reporter mocha-junit-reporter -reporter-options mochaFile=./test-results-webviews.xml --reporter-options rootSuiteTitle=Webviews --reporter-options useFullSuiteTitle=true --report-options jenkinsMode=true",
-		"prepare": "husky install"
+		"prepare": "husky install",
+		"generate-sbom": "cyclonedx-npm --omit dev --package-lock-only --sv 1.6 --of json -o iar-vsc-debug.sbom.json"
 	},
 	"main": "./out/src/extension.js",
 	"activationEvents": [
