@@ -224,7 +224,7 @@ export namespace CSpyDriver {
         STLINK = "ST-LINK",
         XDS = "TI XDS",
         TIFET = "TI MSP-FET",
-        ARME2 = "Renesas E2 / E2 Lite for Arm",
+        ARME2 = "E2/E2 Lite",
         E1 = "Renesas E1",
         E2 = "Renesas E2",
         E20 = "Renesas E20",
@@ -253,44 +253,44 @@ export namespace CSpyDriver {
      * * Each driver name should only appear once
      * * If a driver base name appears more than once (e.g. ocd), each instance should be qualified with a target and/or driver option to differentiate it from other instances
      */
-    const driverMap: Array<{ name: string, driver: CSpyDriver, targets?: string[], driverArgument?: string }> = [
-        { name: DriverNames.SIMULATOR,     driver: new SimulatorDriver(["sim", "sim2"]) },
-        { name: DriverNames.IMPERAS,       driver: new ImperasDriver(["imperas"]) },
-        { name: DriverNames.CMSISDAP,      driver: new IJetDriver(["ijet", "jet"]), driverArgument: "--jet_probe=cmsisdap"},
-        { name: DriverNames.IJET,          driver: new IJetDriver(["ijet", "jet"]) },
-        { name: DriverNames.JLINK,         driver: new ArmJLinkDriver(["jlink", "jlink2"]), targets: ["arm"] },
-        { name: DriverNames.GDBSERV,       driver: new GenericHardwareDriver(["gdbserv"]) },
-        { name: DriverNames.CADI,          driver: new CadiDriver(["cadi"]) },
-        { name: DriverNames.STELLARIS,     driver: new GenericHardwareDriver(["lmiftdi"]) },
-        { name: DriverNames.PEMICRO,       driver: new GenericHardwareDriver(["pemicro"]) },
-        { name: DriverNames.STLINK,        driver: new GenericHardwareDriver(["stlink", "stlink2"]) },
-        { name: DriverNames.XDS,           driver: new GenericHardwareDriver(["xds", "xds2"]) },
-        { name: DriverNames.TIFET,         driver: new GenericHardwareDriver(["tifet"]) },
-        { name: DriverNames.ARME2,         driver: new GenericHardwareDriver(["e2"]), targets: ["arm"] },
-        { name: DriverNames.E1,            driver: new Rh850EmuDriver(["ocd"]), targets: ["rh850"], driverArgument: "e1" },
-        { name: DriverNames.E2,            driver: new Rh850EmuDriver(["ocd"]), targets: ["rh850"], driverArgument: "e2" },
-        { name: DriverNames.E20,           driver: new Rh850EmuDriver(["ocd"]), targets: ["rh850"], driverArgument: "e20" },
-        { name: DriverNames.E1,            driver: new Rl78EmuDriver(["ocd"]), targets: ["rl78"], driverArgument: "e1" },
-        { name: DriverNames.E2,            driver: new Rl78EmuDriver(["ocd"]), targets: ["rl78"], driverArgument: "e2" },
-        { name: DriverNames.E20,           driver: new Rl78EmuDriver(["ocd"]), targets: ["rl78"], driverArgument: "e20" },
-        { name: DriverNames.E1E20,         driver: new RxEmuDriver(["e1e20"]), targets: ["rx"] },
-        { name: DriverNames.E2,            driver: new RxEmuDriver(["e2e2l"]), targets: ["rx"], driverArgument: "e2" },
-        { name: DriverNames.E2LITEEZCUBE,  driver: new RxEmuDriver(["e2e2l"]), targets: ["rx"], driverArgument: "e2lite"},
-        { name: DriverNames.JLINK,         driver: new RxEmuDriver(["jlink", "jlink2"]), targets: ["rx"] },
-        { name: DriverNames.E2LITE,        driver: new Rl78EmuDriver(["ocd"]), driverArgument: "e2lite" },
-        { name: DriverNames.EZCUBE,        driver: new Rl78EmuDriver(["ocd"]), driverArgument: "ezcube" },
-        { name: DriverNames.EZCUBE2,       driver: new Rl78EmuDriver(["ocd"]), driverArgument: "ezcube2" },
-        { name: DriverNames.TK,            driver: new Rl78EmuDriver(["ocd"]), driverArgument: "tk" },
-        { name: DriverNames.IECUBE,        driver: new Rl78EmuDriver(["iecube"]) },
-        { name: DriverNames.POWERDEBUGGER, driver: new AvrEmuDriver(["atmelice"]), driverArgument: "--drv_power_debugger"},
-        { name: DriverNames.ATMELICE,      driver: new AvrEmuDriver(["atmelice"]) },
-        { name: DriverNames.AVRONE,        driver: new AvrEmuDriver(["one"]) },
-        { name: DriverNames.DRAGON,        driver: new AvrEmuDriver(["jtagice-mkii"]), driverArgument: "--drv_dragon" },
-        { name: DriverNames.JTAGICEMK2,    driver: new AvrEmuDriver(["jtagice-mkii"]), },
-        { name: DriverNames.JTAGEICE3,     driver: new AvrEmuDriver(["jtagice3"]), },
+    const driverMap: Array<{ name: string[], driver: CSpyDriver, targets?: string[], driverArgument?: string }> = [
+        { name: [DriverNames.SIMULATOR],                 driver: new SimulatorDriver(["sim", "sim2"]) },
+        { name: [DriverNames.IMPERAS],                   driver: new ImperasDriver(["imperas"]) },
+        { name: [DriverNames.CMSISDAP],                  driver: new IJetDriver(["ijet", "jet"]), driverArgument: "--jet_probe=cmsisdap"},
+        { name: [DriverNames.IJET],                      driver: new IJetDriver(["ijet", "jet"]) },
+        { name: [DriverNames.JLINK],                     driver: new ArmJLinkDriver(["jlink", "jlink2"]), targets: ["arm"] },
+        { name: [DriverNames.GDBSERV],                   driver: new GenericHardwareDriver(["gdbserv"]) },
+        { name: [DriverNames.CADI],                      driver: new CadiDriver(["cadi"]) },
+        { name: [DriverNames.STELLARIS],                 driver: new GenericHardwareDriver(["lmiftdi"]) },
+        { name: [DriverNames.PEMICRO],                   driver: new GenericHardwareDriver(["pemicro"]) },
+        { name: [DriverNames.STLINK],                    driver: new GenericHardwareDriver(["stlink", "stlink2"]) },
+        { name: [DriverNames.XDS],                       driver: new GenericHardwareDriver(["xds", "xds2"]) },
+        { name: [DriverNames.TIFET],                     driver: new GenericHardwareDriver(["tifet"]) },
+        { name: [DriverNames.ARME2, "Renesas E2 / E2 Lite for Arm"], driver: new GenericHardwareDriver(["e2"]), targets: ["arm"] },
+        { name: [DriverNames.E1],                        driver: new Rh850EmuDriver(["ocd"]), targets: ["rh850"], driverArgument: "e1" },
+        { name: [DriverNames.E2],                        driver: new Rh850EmuDriver(["ocd"]), targets: ["rh850"], driverArgument: "e2" },
+        { name: [DriverNames.E20],                       driver: new Rh850EmuDriver(["ocd"]), targets: ["rh850"], driverArgument: "e20" },
+        { name: [DriverNames.E1],                        driver: new Rl78EmuDriver(["ocd"]), targets: ["rl78"], driverArgument: "e1" },
+        { name: [DriverNames.E2],                        driver: new Rl78EmuDriver(["ocd"]), targets: ["rl78"], driverArgument: "e2" },
+        { name: [DriverNames.E20],                       driver: new Rl78EmuDriver(["ocd"]), targets: ["rl78"], driverArgument: "e20" },
+        { name: [DriverNames.E1E20],                     driver: new RxEmuDriver(["e1e20"]), targets: ["rx"] },
+        { name: [DriverNames.E2],                        driver: new RxEmuDriver(["e2e2l"]), targets: ["rx"], driverArgument: "e2" },
+        { name: [DriverNames.E2LITEEZCUBE],              driver: new RxEmuDriver(["e2e2l"]), targets: ["rx"], driverArgument: "e2lite"},
+        { name: [DriverNames.JLINK],                     driver: new RxEmuDriver(["jlink", "jlink2"]), targets: ["rx"] },
+        { name: [DriverNames.E2LITE],                    driver: new Rl78EmuDriver(["ocd"]), driverArgument: "e2lite" },
+        { name: [DriverNames.EZCUBE],                    driver: new Rl78EmuDriver(["ocd"]), driverArgument: "ezcube" },
+        { name: [DriverNames.EZCUBE2],                   driver: new Rl78EmuDriver(["ocd"]), driverArgument: "ezcube2" },
+        { name: [DriverNames.TK],                        driver: new Rl78EmuDriver(["ocd"]), driverArgument: "tk" },
+        { name: [DriverNames.IECUBE],                    driver: new Rl78EmuDriver(["iecube"]) },
+        { name: [DriverNames.POWERDEBUGGER],             driver: new AvrEmuDriver(["atmelice"]), driverArgument: "--drv_power_debugger"},
+        { name: [DriverNames.ATMELICE],                  driver: new AvrEmuDriver(["atmelice"]) },
+        { name: [DriverNames.AVRONE],                    driver: new AvrEmuDriver(["one"]) },
+        { name: [DriverNames.DRAGON],                    driver: new AvrEmuDriver(["jtagice-mkii"]), driverArgument: "--drv_dragon" },
+        { name: [DriverNames.JTAGICEMK2],                driver: new AvrEmuDriver(["jtagice-mkii"]), },
+        { name: [DriverNames.JTAGEICE3],                 driver: new AvrEmuDriver(["jtagice3"]), },
         // The msp driver needs both msp430 and 430 listed as targets, as the target presents itself as msp430
         // but all the drivers only use 430 as prefix.
-        { name: DriverNames.FETDEBUGGER,   driver: new Msp430EmuDriver(["fet"]), targets: ["msp430", "430"]},
+        { name: [DriverNames.FETDEBUGGER],   driver: new Msp430EmuDriver(["fet"]), targets: ["msp430", "430"]},
     ];
     /**
      * Returns a driver from a driver display name (e.g. a name returned from {@link getDriverName}).
@@ -298,7 +298,7 @@ export namespace CSpyDriver {
      * is needed to select the correct driver.
      */
     export function driverFromName(driverName: string, targetName: string, driverArgs: string[]): CSpyDriver {
-        const result = driverMap.find(({ name, targets, driverArgument }) => name === driverName &&
+        const result = driverMap.find(({ name, targets, driverArgument }) => name.includes(driverName) &&
             (targets === undefined || targets.includes(targetName)) &&
             (driverArgument === undefined || driverArgs.includes(driverArgument)));
         if (!result) {
@@ -324,6 +324,6 @@ export namespace CSpyDriver {
             return driver.libraryBaseNames.some(base => basename.endsWith(base)) &&
                 (targets === undefined || targets.includes(targetName)) &&
                 (driverArgument === undefined || driverArgs.includes(driverArgument));
-        })?.name ?? basename;
+        })?.name[0] ?? basename;
     }
 }
