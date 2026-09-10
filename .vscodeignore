@@ -9,7 +9,6 @@
 !CHANGELOG.md
 !LICENSE
 !KNOWN_ISSUES.md
-!iar-vsc-debug.sbom.json
 !md-images/**/*
 !images/**/*
 !node_modules/@vscode/codicons/dist/*
