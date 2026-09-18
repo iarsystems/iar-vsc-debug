@@ -52,7 +52,7 @@
 		"await-notify": "1.0.1",
 		"color": "^4.2.3",
 		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#b35405e8a5574299fe9d10e39f6b709c706d2d15",
-		"thrift": "^0.12.0",
+		"thrift": "^0.24.0",
 		"xmlbuilder2": "^4.0.3"
 	},
 	"devDependencies": {
