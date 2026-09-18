@@ -51,11 +51,12 @@
 		"async-mutex": "^0.3.2",
 		"await-notify": "1.0.1",
 		"color": "^4.2.3",
-		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#05c43ea0",
+		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#b35405e8a5574299fe9d10e39f6b709c706d2d15",
 		"thrift": "^0.12.0",
 		"xmlbuilder2": "^4.0.3"
 	},
 	"devDependencies": {
+		"iar-vsc-common-testutils": "git@github.com:IARSystems/iar-vsc-common-testutils.git#3ec3d4c2a1e43dfc7547eeee816428b0af42c360",
 		"@cyclonedx/cyclonedx-npm": "^6.0.1",
 		"@eslint/js": "^10.0.0",
 		"@testing-library/dom": "^10.3.2",

@@ -11,7 +11,7 @@ import { CustomRequest } from "../../../src/dap/customRequest";
 import { tmpdir } from "os";
 import { ADAPTER_PORT, debugAdapterSuite } from "./debugAdapterSuite";
 import { TestConfiguration } from "../testConfiguration";
-import { TestSandbox } from "iar-vsc-common/testutils/testSandbox";
+import { TestSandbox } from "iar-vsc-common-testutils/testSandbox";
 import { DebugClient } from "@vscode/debugadapter-testsupport";
 import { spawn } from "child_process";
 
