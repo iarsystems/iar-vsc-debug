@@ -107,7 +107,7 @@ class ListwindowController {
         window.addEventListener("blur", () => Theming.setViewHasFocus(false));
 
         KeyboardInput.initialize(this.messageService);
-        KeyboardInput.onCellEditRequested = () => {
+        KeyboardInput.setOnCellEditRequested(() => {
             if (this.renderParams && this.renderParams.selection.length === 1) {
                 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
                 const sel = this.renderParams.selection[0]!;
@@ -122,7 +122,7 @@ class ListwindowController {
                     });
                 }
             }
-        };
+        });
 
         appElement.addEventListener("columns-resized", ev => {
             this.persistedState.columnWidths = ev.detail.newColumnWidths;

@@ -5,13 +5,20 @@
 import { MessageService } from "../shared/messageService";
 import { KeyNavOperation, ScrollOperation } from "../shared/thrift/listwindow_types";
 
+let onCellEditRequested: (() => void) | undefined = undefined;
+
 /**
  * Listens for "global" keyboard input, such as pressing the arrow keys to
  * navigate, and sends the appropriate messages to the backend.
  */
 export namespace KeyboardInput {
-    // eslint-disable-next-line prefer-const
-    export let onCellEditRequested: (() => void) | undefined = undefined;
+    /**
+     * Sets the callback to run when the user asks to edit the focused cell.
+     * @param callback The callback to run
+     */
+    export function setOnCellEditRequested(callback: () => void) {
+        onCellEditRequested = callback;
+    }
 
     /**
      * Initialized the keyboard listener

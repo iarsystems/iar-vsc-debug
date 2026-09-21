@@ -4,7 +4,8 @@
 
 import * as vscode from "vscode";
 import { CustomEvent, CustomRequest } from "../dap/customRequest";
-import * as Color from "color";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+import Color = require("color");
 import { PartialCSpyLaunchRequestArguments } from "../dap/cspyDebug";
 
 // A mapping of css variables to their values
