@@ -1,4 +1,5 @@
 import { builtinModules } from "node:module";
+import { fileURLToPath } from "node:url";
 import { defaultServerConditions, defaultServerMainFields, defineConfig, type UserConfig } from "vite";
 
 // The extension runs inside VS Code's extension host, which provides the
@@ -70,6 +71,13 @@ export function webviewConfigs(mode: string): UserConfig[] {
     const shared = sharedOptions(mode);
     return Object.entries(webviewEntries).map(([name, entry]) => ({
         ...shared,
+        resolve: {
+            // Replace node-only modules with browser-friendly stand-ins
+            alias: [
+                { find: /^thrift$/, replacement: fileURLToPath(new URL("./webviews/shared/shims/thrift.js", import.meta.url)) },
+                { find: /^util$/, replacement: fileURLToPath(new URL("./webviews/shared/shims/util.js", import.meta.url)) },
+            ],
+        },
         build: {
             ...shared.build,
             target: "es2021",
