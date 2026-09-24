@@ -1,5 +1,5 @@
 import { builtinModules } from "node:module";
-import { defaultServerConditions, defaultServerMainFields, defineConfig } from "vite";
+import { defaultServerConditions, defaultServerMainFields, defineConfig, type UserConfig } from "vite";
 
 // The extension runs inside VS Code's extension host, which provides the
 // 'vscode' module and all of node's builtins. Everything else is bundled.
@@ -11,16 +11,15 @@ const hostProvidedModules = [
 
 // Add an entry for each webview here. '"X": "./A/B.ts"' will bundle './A/B.ts'
 // and generate 'out/webviews/X.js'.
-const webviewEntries = {
+const webviewEntries: Record<string, string> = {
     listwindow: "./webviews/listwindow/index.ts",
     form: "./webviews/form/index.ts",
 };
 
 /**
  * Options shared by every bundle we produce.
- * @param {string} mode
  */
-function sharedOptions(mode) {
+function sharedOptions(mode: string): UserConfig {
     const isProduction = mode === "production";
     return {
         publicDir: false,
@@ -36,18 +35,16 @@ function sharedOptions(mode) {
 
 /**
  * The bundle that VS Code loads as the extension itself.
- * @param {string} mode
- * @return {import("vite").UserConfig}
  */
-export function extensionConfig(mode) {
+export function extensionConfig(mode: string): UserConfig {
     const shared = sharedOptions(mode);
     return {
         ...shared,
         // Avoid resolving e.g. 'build' field in dependencies,
         // since we are building for node.
         resolve: {
-            mainFields: defaultServerMainFields,
-            conditions: defaultServerConditions,
+            mainFields: [...defaultServerMainFields],
+            conditions: [...defaultServerConditions],
         },
         build: {
             ...shared.build,
@@ -68,10 +65,8 @@ export function extensionConfig(mode) {
 /**
  * One bundle per webview. These are loaded individually in the webviews as
  * classic scripts, so need to be separate bundles.
- * @param {string} mode
- * @return {import("vite").UserConfig}
  */
-export function webviewConfigs(mode) {
+export function webviewConfigs(mode: string): UserConfig[] {
     const shared = sharedOptions(mode);
     return Object.entries(webviewEntries).map(([name, entry]) => ({
         ...shared,

@@ -1,8 +1,8 @@
-// Builds every bundle described by vite.config.mjs in a single vite process.
+// Builds every bundle described by vite.config.mts in a single vite process.
 // Accepts the '--mode' and '--watch' flags of 'vite build'.
 import { parseArgs } from "node:util";
 import { build } from "vite";
-import { extensionConfig, webviewConfigs } from "../vite.config.mjs";
+import { extensionConfig, webviewConfigs } from "../vite.config.mts";
 
 const { values } = parseArgs({
     options: {

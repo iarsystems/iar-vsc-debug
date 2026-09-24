@@ -50,6 +50,16 @@ export default defineConfig([
             globals: globals.node,
         },
     },
+    // vite.config.mts and scripts/vite-build.mts - use tsconfig.vite.json
+    {
+        files: ["vite.config.mts", "scripts/vite-build.mts"],
+        languageOptions: {
+            parserOptions: {
+                project: "./tsconfig.vite.json",
+            },
+            globals: globals.node,
+        },
+    },
     // webviews/ - browser environment, use webviews/tsconfig.json
     {
         files: ["webviews/**/*.ts"],
