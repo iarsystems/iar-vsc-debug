@@ -15,7 +15,6 @@ import {
 } from "iar-vsc-common/thrift/bindings/listwindow_types";
 import { Int64 } from "thrift";
 import { PropertyTreeItem } from "iar-vsc-common/thrift/bindings/shared_types";
-import * as Q from "q";
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as Trace from "iar-vsc-common/thrift/bindings/TraceListWindowBackend";
 import * as vscode from "vscode";
@@ -150,8 +149,8 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
     ];
 
     public async stateAndEnabled(
-        state: (c: ThriftClient<Trace.Client>) => Q.Promise<boolean>,
-        enabled: (c: ThriftClient<Trace.Client>) => Q.Promise<boolean>,
+        state: (c: ThriftClient<Trace.Client>) => Promise<boolean>,
+        enabled: (c: ThriftClient<Trace.Client>) => Promise<boolean>,
         parentEnabled = true,
     ): Promise<ToolbarItemState> {
         if (this.client) {
@@ -179,7 +178,7 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
         return this.withClient<boolean>(c => {
             return c.service.
                 setEnabled(this.traceOn).
-                then(() => Q.resolve(true));
+                then(() => Promise.resolve(true));
         }, false);
     }
     public canToggleOn() {
@@ -198,7 +197,7 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
 
     public clear() {
         return this.withClient<boolean>(c => {
-            return c.service.clear().then(() => Q.resolve(true));
+            return c.service.clear().then(() => Promise.resolve(true));
         }, false);
     }
 
@@ -207,7 +206,7 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
         return this.withClient<boolean>(c => {
             return c.service.
                 setMixedMode(this.mixedModeOn).
-                then(() => Q.resolve(true));
+                then(() => Promise.resolve(true));
         }, false);
     }
 
@@ -231,7 +230,7 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
         return this.withClient<boolean>(c => {
             return c.service.
                 setBrowseMode(this.browseModeOn).
-                then(() => Q.resolve(true));
+                then(() => Promise.resolve(true));
         }, false);
     }
 
@@ -250,19 +249,17 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
         );
     }
 
-    public save() {
-        return Q.Promise<boolean>(async resolve => {
-            const path = await vscode.window.showSaveDialog();
-            if (path !== undefined && this.client) {
-                this.client.service.save(path.fsPath);
-                resolve(true);
-            }
-            resolve(false);
-        });
+    public async save() {
+        const path = await vscode.window.showSaveDialog();
+        if (path !== undefined && this.client) {
+            this.client.service.save(path.fsPath);
+            return true;
+        }
+        return false;
     }
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve(this.def);
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve(this.def);
     }
 
     // Find form
@@ -396,135 +393,133 @@ export class TraceClient extends LegacyListwindowClient<Trace.Client> {
         },
     ];
 
-    public find(): Q.Promise<boolean> {
-        return Q.Promise<boolean>(async resolve => {
-            const traceSearchParams = new TraceFindParams();
-            if (
-                this.client &&
+    public async find(): Promise<boolean> {
+        const traceSearchParams = new TraceFindParams();
+        if (
+            this.client &&
                 listwindowManager &&
                 listwindowManager.formView
-            ) {
-                const columns = await this.client.service.getColumnInfo();
-                const dropDown = this.findFormDef.find(i => {
-                    return i.id === this.kColumn;
+        ) {
+            const columns = await this.client.service.getColumnInfo();
+            const dropDown = this.findFormDef.find(i => {
+                return i.id === this.kColumn;
+            });
+            if (dropDown) {
+                dropDown.stringList = columns.map(c => {
+                    return c.title;
                 });
-                if (dropDown) {
-                    dropDown.stringList = columns.map(c => {
-                        return c.title;
-                    });
-                }
+            }
 
-                const backend = new LegacyFormViewBackend(
-                    this.findFormDef,
-                    keeper => {
-                        const textSearchEnabled = keeper.getItem(
-                            this.kTextSearch,
-                        )?.checked as boolean;
-                        const rangeSearchEnabled = keeper.getItem(
-                            this.kUseAddressRange,
-                        )?.checked as boolean;
-                        const onlyOneCol = keeper.getItem(
+            const backend = new LegacyFormViewBackend(
+                this.findFormDef,
+                keeper => {
+                    const textSearchEnabled = keeper.getItem(
+                        this.kTextSearch,
+                    )?.checked as boolean;
+                    const rangeSearchEnabled = keeper.getItem(
+                        this.kUseAddressRange,
+                    )?.checked as boolean;
+                    const onlyOneCol = keeper.getItem(
+                        this.kSearchOnlyOneColumn,
+                    )?.checked as boolean;
+
+                    keeper.updateEnabled(
+                        [this.kTextSearch],
+                        !rangeSearchEnabled,
+                    );
+                    keeper.updateEnabled(
+                        [
+                            this.kSearchFor,
+                            this.kMatchCase,
+                            this.kMatchWholeWord,
                             this.kSearchOnlyOneColumn,
-                        )?.checked as boolean;
-
-                        keeper.updateEnabled(
-                            [this.kTextSearch],
-                            !rangeSearchEnabled,
-                        );
-                        keeper.updateEnabled(
-                            [
-                                this.kSearchFor,
-                                this.kMatchCase,
-                                this.kMatchWholeWord,
-                                this.kSearchOnlyOneColumn,
-                            ],
-                            textSearchEnabled && !rangeSearchEnabled,
-                        );
-                        keeper.updateEnabled(
-                            [this.kColumn],
-                            textSearchEnabled &&
+                        ],
+                        textSearchEnabled && !rangeSearchEnabled,
+                    );
+                    keeper.updateEnabled(
+                        [this.kColumn],
+                        textSearchEnabled &&
                                 !rangeSearchEnabled &&
                                 onlyOneCol,
-                        );
-                        keeper.updateEnabled(
-                            [this.kAddressStart, this.kAddressEnd],
-                            rangeSearchEnabled,
-                        );
-                    },
-                );
-                const form = await listwindowManager.formView.createForm(
-                    "findInTrace",
-                    "Find in trace",
-                    unpackTree(LegacyUtils.packDescription(this.findFormDef)),
-                    backend,
-                );
-                const res = await form.showForm();
-                if (res.type !== GenericDialogReturnType.kOk) {
-                    resolve(false);
-                }
+                    );
+                    keeper.updateEnabled(
+                        [this.kAddressStart, this.kAddressEnd],
+                        rangeSearchEnabled,
+                    );
+                },
+            );
+            const form = await listwindowManager.formView.createForm(
+                "findInTrace",
+                "Find in trace",
+                unpackTree(LegacyUtils.packDescription(this.findFormDef)),
+                backend,
+            );
+            const res = await form.showForm();
+            if (res.type !== GenericDialogReturnType.kOk) {
+                return false;
+            }
 
-                traceSearchParams.textSearch = LegacyUtils.CollectBoolValue(
-                    this.kSearchFor,
+            traceSearchParams.textSearch = LegacyUtils.CollectBoolValue(
+                this.kSearchFor,
+                false,
+                res.items,
+            );
+            traceSearchParams.findWhat = LegacyUtils.CollectStr0Value(
+                this.kSearchFor,
+                "",
+                res.items,
+            );
+            traceSearchParams.matchCase = LegacyUtils.CollectBoolValue(
+                this.kMatchCase,
+                false,
+                res.items,
+            );
+            traceSearchParams.matchWord = LegacyUtils.CollectBoolValue(
+                this.kMatchWholeWord,
+                false,
+                res.items,
+            );
+            traceSearchParams.useRange = LegacyUtils.CollectBoolValue(
+                this.kUseAddressRange,
+                false,
+                res.items,
+            );
+
+            if (
+                LegacyUtils.CollectBoolValue(
+                    this.kSearchOnlyOneColumn,
                     false,
                     res.items,
-                );
-                traceSearchParams.findWhat = LegacyUtils.CollectStr0Value(
-                    this.kSearchFor,
+                )
+            ) {
+                traceSearchParams.columnName = LegacyUtils.CollectStr0Value(
+                    this.kColumn,
                     "",
                     res.items,
                 );
-                traceSearchParams.matchCase = LegacyUtils.CollectBoolValue(
-                    this.kMatchCase,
-                    false,
-                    res.items,
-                );
-                traceSearchParams.matchWord = LegacyUtils.CollectBoolValue(
-                    this.kMatchWholeWord,
-                    false,
-                    res.items,
-                );
-                traceSearchParams.useRange = LegacyUtils.CollectBoolValue(
-                    this.kUseAddressRange,
-                    false,
-                    res.items,
-                );
-
-                if (
-                    LegacyUtils.CollectBoolValue(
-                        this.kSearchOnlyOneColumn,
-                        false,
-                        res.items,
-                    )
-                ) {
-                    traceSearchParams.columnName = LegacyUtils.CollectStr0Value(
-                        this.kColumn,
-                        "",
-                        res.items,
-                    );
-                    traceSearchParams.searchColumn = columns.findIndex(c => {
-                        return c.title === traceSearchParams.columnName;
-                    });
-                } else {
-                    traceSearchParams.searchColumn = -1;
-                }
-                traceSearchParams.rangeStart = new Int64(
-                    LegacyUtils.CollectStr0Value(
-                        this.kAddressStart,
-                        "0",
-                        res.items,
-                    ),
-                );
-                traceSearchParams.rangeEnd = new Int64(
-                    LegacyUtils.CollectStr0Value(
-                        this.kAddressEnd,
-                        "0",
-                        res.items,
-                    ),
-                );
-
-                await this.client.service.find(traceSearchParams);
+                traceSearchParams.searchColumn = columns.findIndex(c => {
+                    return c.title === traceSearchParams.columnName;
+                });
+            } else {
+                traceSearchParams.searchColumn = -1;
             }
-            resolve(true);
-        });
+            traceSearchParams.rangeStart = new Int64(
+                LegacyUtils.CollectStr0Value(
+                    this.kAddressStart,
+                    "0",
+                    res.items,
+                ),
+            );
+            traceSearchParams.rangeEnd = new Int64(
+                LegacyUtils.CollectStr0Value(
+                    this.kAddressEnd,
+                    "0",
+                    res.items,
+                ),
+            );
+
+            await this.client.service.find(traceSearchParams);
+        }
+        return true;
     }
 }

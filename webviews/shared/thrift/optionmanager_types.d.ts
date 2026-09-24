@@ -3,17 +3,22 @@
 //
 // DO NOT EDIT UNLESS YOU ARE SURE THAT YOU KNOW WHAT YOU ARE DOING
 //
+import thrift = require('thrift');
+import Thrift = thrift.Thrift;
+import Q = thrift.Q;
 import Int64 = require('node-int64');
+import shared_ttypes = require('./shared_types');
 
 
-export declare enum OptionErrorCode {
+
+declare enum OptionErrorCode {
   Unknown = 0,
 }
 
 /**
  * An enumerated list of all possible option types.
  */
-export declare enum OptionType {
+declare enum OptionType {
   String = 0,
   Boolean = 1,
   StringList = 2,
@@ -25,9 +30,9 @@ export declare enum OptionType {
 /**
  * Generic error thrown by the option service.
  */
-export declare class OptionError extends Thrift.TException {
-  errorCode: OptionErrorCode;
-  detailMessage: string;
+declare class OptionError extends Thrift.TException {
+  public errorCode: OptionErrorCode;
+  public detailMessage: string;
 
     constructor(args?: { errorCode: OptionErrorCode; detailMessage: string; });
   read(input: Object): void;
@@ -46,11 +51,11 @@ export declare class OptionError extends Thrift.TException {
  * in a user project among those which are defined.
  * 
  */
-export declare class OptionDefinition {
-  id: string;
-  name: string;
-  type: OptionType;
-  enumeratedOptionTypeId: string;
+declare class OptionDefinition {
+  public id: string;
+  public name: string;
+  public type: OptionType;
+  public enumeratedOptionTypeId: string;
 
     constructor(args?: { id: string; name: string; type: OptionType; enumeratedOptionTypeId: string; });
   read(input: Object): void;
@@ -60,9 +65,9 @@ export declare class OptionDefinition {
 /**
  * One of the possible values of an enumerated option
  */
-export declare class EnumeratedOptionValue {
-  id: string;
-  label: string;
+declare class EnumeratedOptionValue {
+  public id: string;
+  public label: string;
 
     constructor(args?: { id: string; label: string; });
   read(input: Object): void;
@@ -72,9 +77,9 @@ export declare class EnumeratedOptionValue {
 /**
  * An option type using multiple enumerated choices
  */
-export declare class EnumeratedOptionType {
-  id: string;
-  values: EnumeratedOptionValue[];
+declare class EnumeratedOptionType {
+  public id: string;
+  public values: EnumeratedOptionValue[];
 
     constructor(args?: { id: string; values: EnumeratedOptionValue[]; });
   read(input: Object): void;
@@ -92,11 +97,11 @@ export declare class EnumeratedOptionType {
  * If multiple ancestors are specified, they should be examined in order of appearance
  * in the parent configuration list.
  */
-export declare class OptionConfiguration {
-  id: string;
-  name: string;
-  optionValues: { [k: string]: string; };
-  parentConfigurationIds: string[];
+declare class OptionConfiguration {
+  public id: string;
+  public name: string;
+  public optionValues: { [k: string]: string; };
+  public parentConfigurationIds: string[];
 
     constructor(args?: { id: string; name: string; optionValues: { [k: string]: string; }; parentConfigurationIds: string[]; });
   read(input: Object): void;
@@ -107,10 +112,10 @@ export declare class OptionConfiguration {
  * Defines how an option should be presented to the user, including e.g. when it is
  * enabled.
  */
-export declare class OptionPresentation {
-  optionId: string;
-  enabledCondition: string;
-  enumeratedOptionFilter: string;
+declare class OptionPresentation {
+  public optionId: string;
+  public enabledCondition: string;
+  public enumeratedOptionFilter: string;
 
     constructor(args?: { optionId: string; enabledCondition: string; enumeratedOptionFilter: string; });
   read(input: Object): void;
@@ -121,9 +126,9 @@ export declare class OptionPresentation {
  * A category of options,corresponding to e.g. a tab in the option GUI.
  * 
  */
-export declare class OptionCategory {
-  name: string;
-  optionIds: OptionPresentation[];
+declare class OptionCategory {
+  public name: string;
+  public optionIds: OptionPresentation[];
 
     constructor(args?: { name: string; optionIds: OptionPresentation[]; });
   read(input: Object): void;
@@ -136,10 +141,10 @@ export declare class OptionCategory {
  * partition the options into different tabs.
  * 
  */
-export declare class ConfigurationPresentation {
-  id: string;
-  configurationId: string;
-  categories: OptionCategory[];
+declare class ConfigurationPresentation {
+  public id: string;
+  public configurationId: string;
+  public categories: OptionCategory[];
 
     constructor(args?: { id: string; configurationId: string; categories: OptionCategory[]; });
   read(input: Object): void;
@@ -153,13 +158,13 @@ export declare class ConfigurationPresentation {
  * and output file extensions to specify which files it is able to transform.
  * 
  */
-export declare class ToolDefinition {
-  id: string;
-  name: string;
-  executableName: string;
-  inputExtensions: string[];
-  outputExtensions: string[];
-  isTargetTool: boolean;
+declare class ToolDefinition {
+  public id: string;
+  public name: string;
+  public executableName: string;
+  public inputExtensions: string[];
+  public outputExtensions: string[];
+  public isTargetTool: boolean;
 
     constructor(args?: { id: string; name: string; executableName: string; inputExtensions: string[]; outputExtensions: string[]; isTargetTool: boolean; });
   read(input: Object): void;
@@ -175,11 +180,11 @@ export declare class ToolDefinition {
  * and their default value. Typical root configurations will define how the Debug and Release
  * options and their default values will be.
  */
-export declare class Toolchain {
-  id: string;
-  name: string;
-  rootConfigurations: OptionConfiguration[];
-  tools: ToolDefinition[];
+declare class Toolchain {
+  public id: string;
+  public name: string;
+  public rootConfigurations: OptionConfiguration[];
+  public tools: ToolDefinition[];
 
     constructor(args?: { id: string; name: string; rootConfigurations: OptionConfiguration[]; tools: ToolDefinition[]; });
   read(input: Object): void;
@@ -189,14 +194,14 @@ export declare class Toolchain {
 /**
  * An error as reported by a configuration verifier.
  */
-export declare class VerifierError {
-  optionId: string;
-  configurationId: string;
-  errorMessage: string;
+declare class VerifierError {
+  public optionId: string;
+  public configurationId: string;
+  public errorMessage: string;
 
     constructor(args?: { optionId: string; configurationId: string; errorMessage: string; });
   read(input: Object): void;
   write(input: Object): void;
 }
 
-export declare var OPTION_SERVICE_NAME: string;
+declare var OPTION_SERVICE_NAME: string;

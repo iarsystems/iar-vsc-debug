@@ -1,11 +1,9 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-import * as thrift from "thrift";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 import Int64 = require("node-int64");
 import * as Assert from "assert";
-import Q = thrift.Q;
 import * as Disassembly from "iar-vsc-common/thrift/bindings/Disassembly";
 import * as SourceLookup from "iar-vsc-common/thrift/bindings/SourceLookup";
 import { CspyDisassemblyService } from "../../../src/dap/cspyDisassemblyService";
@@ -31,7 +29,7 @@ suite("Disassembly with mock service", () =>{
 
     suiteSetup(() => {
         const mockClient: Disassembly.Client = {
-            disassembleRange: (from: Location, to: Location, _context: ContextRef): Q.Promise<DisassembledLocation[]> => {
+            disassembleRange: (from: Location, to: Location, _context: ContextRef): Promise<DisassembledLocation[]> => {
                 const fromAddr = BigInt("0x" + from.address.toOctetString());
                 const toAddr = BigInt("0x" + to.address.toOctetString());
                 Assert(fromAddr <= toAddr);
@@ -43,7 +41,7 @@ suite("Disassembly with mock service", () =>{
                         offset: new Int64(0)
                     });
                 });
-                return Q.resolve(result);
+                return Promise.resolve(result);
             }
         } as Disassembly.Client;
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -51,8 +49,8 @@ suite("Disassembly with mock service", () =>{
         const disasmClient = new ThriftClient<Disassembly.Client>(new EventEmitter(), mockClient);
 
         const mockSourceClient: SourceLookup.Client = {
-            getSourceRanges: (_location: Location): Q.Promise<SourceRange[]> => {
-                return Q.resolve(sourceRange ? [sourceRange] : []);
+            getSourceRanges: (_location: Location): Promise<SourceRange[]> => {
+                return Promise.resolve(sourceRange ? [sourceRange] : []);
             }
         } as SourceLookup.Client;
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment

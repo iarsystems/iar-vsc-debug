@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import * as Q from "q";
+
 import {
     EditInfo,
     KeyNavOperation,
@@ -397,7 +397,7 @@ implements ThriftServiceHandler<ListWindowFrontend.Client> {
         }
     }
 
-    notifyToolbar(note: ToolbarNote): Q.Promise<void> {
+    notifyToolbar(note: ToolbarNote): Promise<void> {
         switch (note.what) {
             case ToolbarWhat.kNormalUpdate: {
                 this.scheduleCall(() => {
@@ -423,15 +423,15 @@ implements ThriftServiceHandler<ListWindowFrontend.Client> {
                 break;
             }
         }
-        return Q.resolve();
+        return Promise.resolve();
     }
 
     // callback from list window backend
-    notify(note: Note): Q.Promise<void> {
+    notify(note: Note): Promise<void> {
         // This is the current sequence.
         this.latestSeq = toBigInt(note.seq);
 
-        return Q.resolve().then(async() => {
+        return Promise.resolve().then(async() => {
             // First update the data according to what the note says.
             await this.scheduleCall(async() => {
                 await this.proxy.notify(note);

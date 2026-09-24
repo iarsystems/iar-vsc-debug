@@ -51,7 +51,7 @@ export class ListWindowProxy {
     private readonly renderParams: Omit<RenderParameters, "scrollInfo"> =
         ListWindowProxy.getDefaultRenderParameters();
 
-    private readonly isSliding: Q.Promise<boolean>;
+    private readonly isSliding: Promise<boolean>;
 
     constructor(private readonly client: ListWindowBackend.Client) {
         this.cache = new SimpleProxyCache(client);

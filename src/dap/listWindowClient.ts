@@ -1,7 +1,7 @@
 /* This Source Code Form is subject to the terms of the Mozilla Public
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-import * as Q from "q";
+
 import { MenuItem, Note, Row, SelectionFlags, ToolbarNote, What } from "iar-vsc-common/thrift/bindings/listwindow_types";
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as ListWindowFrontend from "iar-vsc-common/thrift/bindings/ListWindowFrontend";
@@ -63,13 +63,13 @@ export class ListWindowClient implements ThriftServiceHandler<ListWindowFrontend
 
     private rows: Row[] = [];
     // Only allow one update at a time to avoid race conditions. Any new updates must await the current one.
-    private currentUpdate: Q.Promise<unknown> | undefined;
+    private currentUpdate: Promise<unknown> | undefined;
     private oneshotChangeHandlers: Array<() => void> = [];
 
     private constructor(
         private readonly backend: ThriftClient<ListWindowBackend.Client>,
         private readonly idColumns: number[]) {
-        this.currentUpdate = Q.resolve([]);
+        this.currentUpdate = Promise.resolve([]);
     }
 
     /**
@@ -192,7 +192,7 @@ export class ListWindowClient implements ThriftServiceHandler<ListWindowFrontend
 
 
     // callback from list window backend
-    notify(note: Note): Q.Promise<void> {
+    notify(note: Note): Promise<void> {
         switch (note.what) {
             case What.kRowUpdate:
                 return this.backend.service.getRow(note.row).then(row => {
@@ -203,11 +203,11 @@ export class ListWindowClient implements ThriftServiceHandler<ListWindowFrontend
                 this.updateAllRows();
                 break;
         }
-        return Q.resolve();
+        return Promise.resolve();
     }
 
-    notifyToolbar(_: ToolbarNote): Q.Promise<void> {
-        return Q.resolve();
+    notifyToolbar(_: ToolbarNote): Promise<void> {
+        return Promise.resolve();
     }
 
     async dispose(): Promise<void> {
@@ -234,7 +234,7 @@ export class ListWindowClient implements ThriftServiceHandler<ListWindowFrontend
 
     private updateAllRows() {
         // The update algorithm is not safe to run concurrently, so wait for the previous update before starting
-        const previousUpdate = this.currentUpdate !== undefined ? this.currentUpdate : Q.resolve();
+        const previousUpdate = this.currentUpdate !== undefined ? this.currentUpdate : Promise.resolve();
         const updatePromise = previousUpdate.then(async() => {
             const nRows = (await this.backend.service.getNumberOfRows()).toNumber();
             const rows: Row[] = [];
@@ -260,7 +260,7 @@ export class ListWindowClient implements ThriftServiceHandler<ListWindowFrontend
 
     // Expands a row and fetches the new rows following it
     private expandRow(rowIndex: number) {
-        const previousUpdate = this.currentUpdate !== undefined ? this.currentUpdate : Q.resolve();
+        const previousUpdate = this.currentUpdate !== undefined ? this.currentUpdate : Promise.resolve();
         const updatePromise = previousUpdate.then(async() => {
             const targetRow = this.rows[rowIndex];
             if (!targetRow || !TreeInfoUtils.isExpandable(targetRow.treeinfo) || TreeInfoUtils.isExpanded(targetRow.treeinfo)) {
@@ -292,7 +292,7 @@ export class ListWindowClient implements ThriftServiceHandler<ListWindowFrontend
     // Presses the 'toggle more' button for a row (to reveal more siblings) and
     // fetches the new rows following it
     private toggleMore(rowIndex: number) {
-        const previousUpdate = this.currentUpdate !== undefined ? this.currentUpdate : Q.resolve();
+        const previousUpdate = this.currentUpdate !== undefined ? this.currentUpdate : Promise.resolve();
         const updatePromise = previousUpdate.then(async() => {
             const targetRow = this.rows[rowIndex];
             if (!targetRow || !TreeInfoUtils.canToggleMore(targetRow.treeinfo)) {

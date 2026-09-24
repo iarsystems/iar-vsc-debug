@@ -10,7 +10,7 @@ import {
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ToolbarItemType } from "../../../webviews/shared/rendering/toolbar/toolbarConstants";
 import { PropertyTreeItem } from "iar-vsc-common/thrift/bindings/shared_types";
-import * as Q from "q";
+
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as PowerLogSetup from "iar-vsc-common/thrift/bindings/PowerLogSetup";
 
@@ -77,14 +77,14 @@ export class PowerLogSetupClient extends LegacyListwindowClient<PowerLogSetup.Cl
         return this.withClient<boolean>(c => {
             return c.service.
                 setRate(Number(wantedFreq)).
-                then(() => Q.resolve(true));
+                then(() => Promise.resolve(true));
         }, false);
     }
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve().then(async() => {
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve().then(async() => {
             const items = await this.getItems();
-            return Q.resolve(items);
+            return Promise.resolve(items);
         });
     }
 }

@@ -5,7 +5,7 @@
 import { PropertyTreeItem } from "iar-vsc-common/thrift/bindings/shared_types";
 import { ThriftServiceRegistry } from "iar-vsc-common/thrift/thriftServiceRegistry";
 import * as Dialogs from "iar-vsc-common/thrift/bindings/DialogService";
-import * as Q from "q";
+
 import { DIALOG_SERVICE } from "iar-vsc-common/thrift/bindings/dialogs_types";
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ToolbarItemState } from "iar-vsc-common/thrift/bindings/listwindow_types";
@@ -19,11 +19,11 @@ export abstract class FormViewBackend {
     abstract setValue(
         id: string,
         tree: PropertyTreeItem,
-    ): Q.Promise<boolean>;
+    ): Promise<boolean>;
 
     abstract updateState(
         id: string,
-    ): Q.Promise<ToolbarItemState>;
+    ): Promise<ToolbarItemState>;
 }
 
 /**
@@ -44,11 +44,11 @@ export class GenericFormViewBackend extends FormViewBackend {
         super();
     }
 
-    override setValue(id: string, tree: PropertyTreeItem): Q.Promise<boolean> {
+    override setValue(id: string, tree: PropertyTreeItem): Promise<boolean> {
         return this.dialogClient.service.SetValue(id, tree);
     }
 
-    override updateState(id: string): Q.Promise<ToolbarItemState> {
+    override updateState(id: string): Promise<ToolbarItemState> {
         return this.dialogClient.service.GetState(id);
     }
 }
@@ -91,7 +91,7 @@ export namespace Callbacks {
  * and handles the get/set and update sequence.
  */
 export class LegacyFormViewBackend extends FormViewBackend {
-    override setValue(id: string, tree: PropertyTreeItem): Q.Promise<boolean> {
+    override setValue(id: string, tree: PropertyTreeItem): Promise<boolean> {
         const match = this.items.find(item => {
             return item.id === id;
         });
@@ -100,7 +100,7 @@ export class LegacyFormViewBackend extends FormViewBackend {
             // state of all items.
             this.updateAll(this);
         }
-        return Q.resolve(false);
+        return Promise.resolve(false);
     }
 
     public updateEnabled(ids: string[], enabled: boolean) {
@@ -120,7 +120,7 @@ export class LegacyFormViewBackend extends FormViewBackend {
         });
     }
 
-    override updateState(id: string): Q.Promise<ToolbarItemState> {
+    override updateState(id: string): Promise<ToolbarItemState> {
         const state = new ToolbarItemState();
         state.visible = true; // Keep all items visible.
         for (const item of this.items) {
@@ -130,7 +130,7 @@ export class LegacyFormViewBackend extends FormViewBackend {
                 state.str = item.value;
             }
         }
-        return Q.resolve(state);
+        return Promise.resolve(state);
     }
 
     constructor(

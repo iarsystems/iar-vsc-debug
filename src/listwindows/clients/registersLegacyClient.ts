@@ -10,7 +10,7 @@ import {
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ToolbarItemType } from "../../../webviews/shared/rendering/toolbar/toolbarConstants";
 import { PropertyTreeItem } from "iar-vsc-common/thrift/bindings/shared_types";
-import * as Q from "q";
+
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as Watch from "iar-vsc-common/thrift/bindings/Watch";
 
@@ -41,16 +41,16 @@ export class RegisterClient extends LegacyListwindowClient<Watch.Client> {
         },
     ];
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve(this.def);
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve(this.def);
     }
 
-    public onFind(tree: PropertyTreeItem): Q.Promise<boolean> {
+    public onFind(tree: PropertyTreeItem): Promise<boolean> {
         const register = tree.children[1]?.value as string;
         return this.withClient<boolean>(c => {
             return c.service.
                 add(register.replace(" ", "")).
-                then(() => Q.resolve(true));
+                then(() => Promise.resolve(true));
         }, false);
     }
 }

@@ -8,7 +8,7 @@ import * as Path from "path";
 import * as FrontendTypes from "iar-vsc-common/thrift/bindings/frontend_types";
 import * as Frontend from "iar-vsc-common/thrift/bindings/Frontend";
 import { Capabilities, PropertyTreeItem, SourceLocation } from "iar-vsc-common/thrift/bindings/shared_types";
-import * as Q from "q";
+
 import { CustomEvent, CustomRequest } from "./customRequest";
 import { Event, logger } from "@vscode/debugadapter";
 import { CommandRegistry } from "./commandRegistry";
@@ -114,9 +114,9 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         this.openProgressBars.clear();
     }
 
-    messageBox(msg: string, caption: string, icon: FrontendTypes.MsgIcon, kind: FrontendTypes.MsgKind, _dontAskMgrKey: string): Q.Promise<FrontendTypes.MsgResult> {
+    messageBox(msg: string, caption: string, icon: FrontendTypes.MsgIcon, kind: FrontendTypes.MsgKind, _dontAskMgrKey: string): Promise<FrontendTypes.MsgResult> {
         const id = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.openMessageBoxes.set(id, resolve);
             const body: CustomEvent.MessageBoxCreatedData = {
                 id,
@@ -129,7 +129,7 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    messageBoxAsync(msg: string, caption: string, icon: FrontendTypes.MsgIcon, _dontAskMgrKey: string): Q.Promise<void> {
+    messageBoxAsync(msg: string, caption: string, icon: FrontendTypes.MsgIcon, _dontAskMgrKey: string): Promise<void> {
         const id = this.nextId++;
         const body: CustomEvent.MessageBoxCreatedData = {
             id,
@@ -139,12 +139,12 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
             icon,
         };
         this.eventSink.sendEvent(new Event(CustomEvent.Names.MESSAGE_BOX_CREATED, body));
-        return Q.resolve();
+        return Promise.resolve();
     }
 
-    openFileDialog(title: string, startDir: string, filter: string, allowMultiple: boolean, _existing: boolean): Q.Promise<string[]> {
+    openFileDialog(title: string, startDir: string, filter: string, allowMultiple: boolean, _existing: boolean): Promise<string[]> {
         const id = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.openOpenDialogs.set(id, resolve);
             const body: CustomEvent.OpenDialogCreatedData = {
                 id,
@@ -158,9 +158,9 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    openDirectoryDialog(title: string, _existing: boolean, startDir: string): Q.Promise<string[]> {
+    openDirectoryDialog(title: string, _existing: boolean, startDir: string): Promise<string[]> {
         const id = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.openOpenDialogs.set(id, resolve);
             const body: CustomEvent.OpenDialogCreatedData = {
                 id,
@@ -174,9 +174,9 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    openSaveDialog(title: string, fileName: string, _defExt: string, startDir: string, filter: string): Q.Promise<string[]> {
+    openSaveDialog(title: string, fileName: string, _defExt: string, startDir: string, filter: string): Promise<string[]> {
         const id = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.openSaveDialogs.set(id, resolve);
             const body: CustomEvent.SaveDialogCreatedData = {
                 id,
@@ -188,7 +188,7 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    openIHostFileDialog(title: string, type: FrontendTypes.FileDialogType, returnType: FrontendTypes.FileDialogReturnType, filters: FrontendTypes.FileDialogFilter[], options: FrontendTypes.FileDialogOptions[], startdir: string, defaultName: string): Q.Promise<string[]> {
+    openIHostFileDialog(title: string, type: FrontendTypes.FileDialogType, returnType: FrontendTypes.FileDialogReturnType, filters: FrontendTypes.FileDialogFilter[], options: FrontendTypes.FileDialogOptions[], startdir: string, defaultName: string): Promise<string[]> {
         // Redirect directory queries to the directory dialog.
         if (returnType === FrontendTypes.FileDialogReturnType.kDirectory) {
             return this.openDirectoryDialog(title, options.includes(FrontendTypes.FileDialogOptions.kPathMustExist), startdir);
@@ -205,44 +205,44 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         return this.openSaveDialog(title, defaultName, "", startdir, windowsFilter);
     }
 
-    createProgressBar(msg: string, caption: string, minvalue: Thrift.Int64, maxvalue: Thrift.Int64, canCancel: boolean, _indeterminate: boolean): Q.Promise<number> {
+    createProgressBar(msg: string, caption: string, minvalue: Thrift.Int64, maxvalue: Thrift.Int64, canCancel: boolean, _indeterminate: boolean): Promise<number> {
         const id = this.nextId++;
         const body: CustomEvent.ProgressBarCreatedData = { id, title: caption, initialMessage: msg, canCancel,
             minValue: minvalue.toNumber(), valueRange: (maxvalue.toNumber() - minvalue.toNumber()) };
         this.openProgressBars.set(id, false);
         this.eventSink.sendEvent(new Event(CustomEvent.Names.PROGRESS_BAR_CREATED, body));
-        return Q.resolve(id);
+        return Promise.resolve(id);
     }
 
-    updateProgressBarValue(id: number, value: Thrift.Int64): Q.Promise<boolean> {
+    updateProgressBarValue(id: number, value: Thrift.Int64): Promise<boolean> {
         const body: CustomEvent.ProgressBarUpdatedData = { id, value: value.toNumber() };
         this.eventSink.sendEvent(new Event(CustomEvent.Names.PROGRESS_BAR_UPDATED, body));
-        return Q.resolve(this.openProgressBars.get(id) ?? false);
+        return Promise.resolve(this.openProgressBars.get(id) ?? false);
     }
 
-    updateProgressBarMessage(id: number, message: string): Q.Promise<boolean> {
+    updateProgressBarMessage(id: number, message: string): Promise<boolean> {
         const body: CustomEvent.ProgressBarUpdatedData = { id, message };
         this.eventSink.sendEvent(new Event(CustomEvent.Names.PROGRESS_BAR_UPDATED, body));
-        return Q.resolve(this.openProgressBars.get(id) ?? false);
+        return Promise.resolve(this.openProgressBars.get(id) ?? false);
     }
 
-    closeProgressBar(id: number): Q.Promise<void> {
+    closeProgressBar(id: number): Promise<void> {
         const body: CustomEvent.ProgressBarClosedData = { id };
         this.eventSink.sendEvent(new Event(CustomEvent.Names.PROGRESS_BAR_CLOSED, body));
         this.openProgressBars.delete(id);
-        return Q.resolve();
+        return Promise.resolve();
     }
 
     // We can't support this since we don't have any custom views yet
-    showView(id: string): Q.Promise<void> {
+    showView(id: string): Promise<void> {
         const body: CustomEvent.ShowViewRequestData = { viewId: id};
         this.eventSink.sendEvent(new Event(CustomEvent.Names.SHOW_VIEW_REQUEST, body));
-        return Q.resolve();
+        return Promise.resolve();
     }
 
-    openElementSelectionDialog(title: string, message: string, elements: string[]): Q.Promise<number> {
+    openElementSelectionDialog(title: string, message: string, elements: string[]): Promise<number> {
         const id = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.openElementSelectionDialogs.set(id, resolve);
             const body: CustomEvent.ElementSelectCreatedData = {
                 id,
@@ -254,9 +254,9 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    openMultipleElementSelectionDialog(title: string, message: string, elements: string[]): Q.Promise<number[]> {
+    openMultipleElementSelectionDialog(title: string, message: string, elements: string[]): Promise<number[]> {
         const id = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.openMultiElementSelectionDialogs.set(id, resolve);
             const body: CustomEvent.MultiElementSelectCreatedData = {
                 id,
@@ -268,17 +268,17 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    editSourceLocation(loc: SourceLocation, _focus?: boolean): Q.Promise<void> {
+    editSourceLocation(loc: SourceLocation, _focus?: boolean): Promise<void> {
         const body: CustomEvent.FileOpenedData = { path: loc.filename, line: loc.line, col: loc.col };
         this.eventSink.sendEvent(new Event(CustomEvent.Names.FILE_OPENED, body));
-        return Q.resolve();
+        return Promise.resolve();
     }
 
-    handlesAliasStorage(): Q.Promise<boolean> {
-        return Q.resolve(true);
+    handlesAliasStorage(): Promise<boolean> {
+        return Promise.resolve(true);
     }
 
-    loadAliases(): Q.Promise<Record<string, string>> {
+    loadAliases(): Promise<Record<string, string>> {
         // The cspy kernel works on *file* aliases, not folders, so we create
         // mappings for dummy files. The kernel can use this to derive mappings
         // for other files in nearby folders, so effectively this is equivalent
@@ -287,10 +287,10 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         for (const [sourcePath, diPath] of Object.entries(this.sourceFileMap)) {
             fileAliases[Path.join(sourcePath, "dummy.txt")] = Path.join(diPath, "dummy.txt");
         }
-        return Q.resolve(fileAliases);
+        return Promise.resolve(fileAliases);
     }
 
-    resolveAliasForFile(fileName: string, suggestedFile: string): Q.Promise<string> {
+    resolveAliasForFile(fileName: string, suggestedFile: string): Promise<string> {
         if (OsUtils.OsType.Linux === OsUtils.detectOsType()) {
             // This may be a windows path, treat backslashes as directory separators
             fileName = fileName.replace(/\\/g, "/");
@@ -305,7 +305,7 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
                 const targetPath = this.sourceFileMap[sourcePath];
                 if (targetPath !== undefined) {
                     logger.verbose(`Resolving '${fileName}' to '${Path.join(targetPath, rel)}'`);
-                    return Q.resolve(Path.join(targetPath, rel));
+                    return Promise.resolve(Path.join(targetPath, rel));
                 }
             }
         }
@@ -313,24 +313,24 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         logger.warn(
             `The source file '${fileName}' was not found. To use an alias for this file, add a "sourceFileMap" to your launch.json config.`,
         );
-        return Q.resolve(suggestedFile);
+        return Promise.resolve(suggestedFile);
     }
 
-    showFileProperties(_filePath: string): Q.Promise<void> {
-        return Q.resolve();
+    showFileProperties(_filePath: string): Promise<void> {
+        return Promise.resolve();
     }
 
-    openFileExplorer(_filePath: string): Q.Promise<void> {
-        return Q.resolve();
+    openFileExplorer(_filePath: string): Promise<void> {
+        return Promise.resolve();
     }
 
     invokeDialog(
         id: string,
         title: string,
         properties: PropertyTreeItem,
-    ): Q.Promise<GenericDialogResults> {
+    ): Promise<GenericDialogResults> {
         const resultId = this.nextId++;
-        return Q.Promise((resolve, _) => {
+        return new Promise(resolve => {
             this.genericDialogRequests.set(resultId, resolve);
             const body: CustomEvent.ShowGenericDialogRequestData = {
                 id: resultId,
@@ -342,9 +342,9 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    getActiveTheme(): Q.Promise<Record<ThriftDisplayElement, ColorSchema>> {
+    getActiveTheme(): Promise<Record<ThriftDisplayElement, ColorSchema>> {
         if (!this.clientSupportsThemes) {
-            return Q.reject(new Error("Themes are not supported"));
+            return Promise.reject(new Error("Themes are not supported"));
         }
 
         function toCspyTheme(vscodeTheme: CustomRequest.ThemeResolvedArgs["theme"]) {
@@ -407,7 +407,7 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         }
 
         const id = this.nextId++;
-        return Q.Promise(resolve => {
+        return new Promise(resolve => {
             this.themeRequests.set(id, response => {
                 resolve(toCspyTheme(response.theme));
             });
@@ -418,7 +418,7 @@ export class FrontendHandler implements ThriftServiceHandler<Frontend.Client>, D
         });
     }
 
-    getCapabilities(): Q.Promise<Capabilities> {
-        return Q.resolve(new Capabilities({supportsEditorHighlight: false}));
+    getCapabilities(): Promise<Capabilities> {
+        return Promise.resolve(new Capabilities({supportsEditorHighlight: false}));
     }
 }

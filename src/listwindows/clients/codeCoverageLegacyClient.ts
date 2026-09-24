@@ -9,7 +9,7 @@ import {
 } from "./listwindowBackendClient";
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ToolbarItemType } from "../../../webviews/shared/rendering/toolbar/toolbarConstants";
-import * as Q from "q";
+
 import { Int64 } from "thrift";
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as CodeCoverage from "iar-vsc-common/thrift/bindings/CodeCoverage";
@@ -63,12 +63,12 @@ export class CodeCoverageClient extends LegacyListwindowClient<ListWindowBackend
         },
     ];
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve(this.def);
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve(this.def);
     }
 
-    private toggleEnabled(): Q.Promise<boolean>  {
-        return Q.resolve().then(async() => {
+    private toggleEnabled(): Promise<boolean>  {
+        return Promise.resolve().then(async() => {
             if (!this.codeCoverageClient) {
                 return false;
             }
@@ -78,9 +78,9 @@ export class CodeCoverageClient extends LegacyListwindowClient<ListWindowBackend
         });
     }
 
-    private isEnabled(): Q.Promise<boolean> {
+    private isEnabled(): Promise<boolean> {
         if (!this.codeCoverageClient) {
-            return Q.resolve(false);
+            return Promise.resolve(false);
         }
         return this.codeCoverageClient.service.isEnabled();
     }

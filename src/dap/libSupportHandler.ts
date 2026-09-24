@@ -6,7 +6,7 @@
 import { logger } from "@vscode/debugadapter/lib/logger";
 import * as LibSupportService2 from "iar-vsc-common/thrift/bindings/LibSupportService2";
 import { ThriftServiceHandler } from "iar-vsc-common/thrift/thriftUtils";
-import * as Q from "q";
+
 
 /**
  * Implements the LibSupport thrift service.
@@ -21,7 +21,7 @@ export class LibSupportHandler implements ThriftServiceHandler<LibSupportService
     private inputBuffer = Buffer.alloc(0);
     private bufferPosition = 0;
     // A FIFO queue of all pending input requests
-    private readonly requestQueue: Array<{ len: number, resolve: (s: string) => void}> = [];
+    private readonly requestQueue: Array<{ len: number, resolve: (buf: Buffer) => void}> = [];
 
     /**
      * Registers a callback to run when the debugee produces some output
@@ -58,7 +58,7 @@ export class LibSupportHandler implements ThriftServiceHandler<LibSupportService
             if (this.inputBuffer.length - this.bufferPosition < request.len) {
                 break;
             }
-            request.resolve(this.inputBuffer.subarray(this.bufferPosition, this.bufferPosition + request.len).toString());
+            request.resolve(this.inputBuffer.subarray(this.bufferPosition, this.bufferPosition + request.len));
             this.bufferPosition += request.len;
             resolved++;
         }
@@ -73,56 +73,56 @@ export class LibSupportHandler implements ThriftServiceHandler<LibSupportService
     /**
      * Request input from the terminal I/O console.
      */
-    requestInputBinary(len: number): Q.Promise<string> {
+    requestInputBinary(len: number): Promise<Buffer> {
         logger.verbose("Debugee requested input of length " + len);
         // Can we serve the request immediately?
         if (this.inputBuffer.length - this.bufferPosition >= len) {
             const response = this.inputBuffer.subarray(this.bufferPosition, this.bufferPosition + len).toString();
             this.bufferPosition += len;
-            return Q.resolve(response);
+            return Promise.resolve(Buffer.from(response));
         } else {
             // push it to the queue and wait for input
-            const deferred = Q.defer<string>();
-            this.requestQueue.push({ len: len, resolve: deferred.resolve });
-            if (this.requestQueue.length === 1) {
-                // We weren't already waiting for input
-                this.inputRequestedCallbacks.forEach(cb => cb());
-            }
-            return deferred.promise;
+            return new Promise(resolve => {
+                this.requestQueue.push({ len: len, resolve: resolve });
+                if (this.requestQueue.length === 1) {
+                    // We weren't already waiting for input
+                    this.inputRequestedCallbacks.forEach(cb => cb());
+                }
+            });
         }
     }
 
     /**
      * Handle output from the target program.
      */
-    printOutputBinary(data: string): Q.Promise<void> {
+    printOutputBinary(data: Buffer): Promise<void> {
         this.outputCallbacks.forEach(cb => cb(data.toString()));
-        return Q.resolve();
+        return Promise.resolve();
     }
 
     /**
      * The target program has exited.
      */
-    exit(code: number): Q.Promise<void> {
+    exit(code: number): Promise<void> {
         this.exitCallbacks.forEach(cb => cb(code));
-        return Q.resolve();
+        return Promise.resolve();
     }
 
 
     /**
      * The target program has aborted (i.e. called abort()).
      */
-    reportAssert(_file: string, _line: string, _message: string): Q.Promise<void> {
+    reportAssert(_file: string, _line: string, _message: string): Promise<void> {
         // No need to implement this for now, since it triggers a logevent anyway
-        return Q.resolve();
+        return Promise.resolve();
     }
 
-    requestInput(_len: number): Q.Promise<string> {
+    requestInput(_len: number): Promise<string> {
         //ignored
-        return Q.reject("Not supported");
+        return Promise.reject(new Error("Not supported"));
     }
     printOutput(_data: string) {
         //ignored
-        return Q.resolve<void>();
+        return Promise.resolve();
     }
 }

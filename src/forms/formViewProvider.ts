@@ -13,7 +13,7 @@ import {
     GenericDialogReturnType,
 } from "iar-vsc-common/thrift/bindings/frontend_types";
 import { unpackTree } from "../utils";
-import * as Q from "q";
+
 import { FormViewBackend, GenericFormViewBackend } from "./dialogsClient";
 import { CustomEvent, CustomRequest } from "../dap/customRequest";
 import { ThriftServiceRegistry } from "iar-vsc-common/thrift/thriftServiceRegistry";
@@ -48,7 +48,7 @@ export class UserForm {
 
         if (this.formResolver) {
             // Already running the form, just cancel with unknown.
-            return Q.resolve(
+            return Promise.resolve(
                 new GenericDialogResults({
                     type: GenericDialogReturnType.kUnknown,
                     items: new PropertyTreeItem({
