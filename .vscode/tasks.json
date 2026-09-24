@@ -2,12 +2,17 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "npm",
-			"script": "webpack-watch",
-			"problemMatcher": [
-				"$ts-webpack-watch"
+			// vite only transpiles TypeScript, it does not type check it, so we
+			// run tsc alongside it to get type errors in the Problems panel.
+			"label": "watch",
+			"dependsOn": [
+				"npm: vite-watch",
+				"npm: typecheck-watch",
+				"npm: typecheck-watch-webviews"
 			],
+			"dependsOrder": "parallel",
 			"isBackground": true,
+			"problemMatcher": [],
 			"group": {
 				"kind": "build",
 				"isDefault": true
@@ -15,11 +20,51 @@
 		},
 		{
 			"type": "npm",
+			"script": "vite-watch",
+			"isBackground": true,
+			"problemMatcher": {
+				"owner": "vite",
+				"source": "vite",
+				"fileLocation": [
+					"relative",
+					"${workspaceFolder}"
+				],
+				"pattern": {
+					"regexp": "^\\[(\\w+)\\] (.*) in (\\S+)$",
+					"code": 1,
+					"message": 2,
+					"file": 3
+				},
+				"background": {
+					"activeOnStart": true,
+					"beginsPattern": "^build started\\.\\.\\.$",
+					"endsPattern": "^(built in .*|error during build.*)$"
+				}
+			}
+		},
+		{
+			"type": "npm",
+			"script": "typecheck-watch",
+			"isBackground": true,
+			"problemMatcher": [
+				"$tsc-watch"
+			]
+		},
+		{
+			"type": "npm",
+			"script": "typecheck-watch-webviews",
+			"isBackground": true,
+			"problemMatcher": [
+				"$tsc-watch"
+			]
+		},
+		{
+			"type": "npm",
 			"script": "test-compile",
 			"group": "build",
 			"problemMatcher": [],
 			"label": "npm: test-compile",
-			"detail": "npm run webpack && tsc -p ./"
+			"detail": "tsc -p ./src && tsc -p ./webviews/test && npm run vite"
 		}
 	]
 }

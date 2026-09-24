@@ -1,0 +1,16 @@
+// Only used to typecheck/lint vite.config.mts and scripts/vite-build.mts, which run directly in node.
+{
+    "extends": "./tsconfig.base.json",
+    "compilerOptions": {
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "noEmit": true,
+        "allowImportingTsExtensions": true,
+        // Node runs these files as-is, so they must use syntax that node can strip.
+        "erasableSyntaxOnly": true
+    },
+    "include": [
+        "vite.config.mts",
+        "scripts/vite-build.mts"
+    ]
+}

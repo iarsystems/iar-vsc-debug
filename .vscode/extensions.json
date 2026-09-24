@@ -6,7 +6,6 @@
 	"recommendations": [
 		"dbaeumer.vscode-eslint",
 		"Tobermory.es6-string-html",
-		"amodio.tsl-problem-matcher",
 		"DavidAnson.vscode-markdownlint",
 		"esbenp.prettier-vscode"
 	],

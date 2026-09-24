@@ -56,7 +56,6 @@
 		"xmlbuilder2": "^4.0.3"
 	},
 	"devDependencies": {
-		"iar-vsc-common-testutils": "git@github.com:IARSystems/iar-vsc-common-testutils.git#3ec3d4c2a1e43dfc7547eeee816428b0af42c360",
 		"@cyclonedx/cyclonedx-npm": "^6.0.1",
 		"@eslint/js": "^10.0.0",
 		"@testing-library/dom": "^10.3.2",
@@ -64,35 +63,28 @@
 		"@types/color": "^3.0.6",
 		"@types/jsdom": "^28.0.0",
 		"@types/mocha": "^10.0.10",
-		"@types/node": "^18.0.0",
+		"@types/node": "^20.19.43",
 		"@types/node-int64": "^0.4.29",
 		"@types/thrift": "^0.10.9",
 		"@types/vscode": "1.64.0",
 		"@types/vscode-webview": "^1.57.5",
 		"@typescript/lib-dom": "npm:@types/web@^0.0.69",
 		"@vscode/debugadapter-testsupport": "^1.68.0",
-		"copy-webpack-plugin": "^14.0.0",
 		"eslint": "^10.0.0",
 		"eslint-formatter-checkstyle": "^9.0.1",
 		"eslint-formatter-unix": "^9.0.1",
 		"globals": "^15.0.0",
 		"husky": "^7.0.4",
+		"iar-vsc-common-testutils": "git@github.com:IARSystems/iar-vsc-common-testutils.git#3ec3d4c2a1e43dfc7547eeee816428b0af42c360",
 		"jsdom": "^28.1.0",
 		"lint-staged": "^15.2.9",
 		"markdownlint-cli": "^0.48.0",
 		"mocha": "^11.7.5",
 		"prettier": "^3.3.2",
 		"prettier-eslint": "^16.3.0",
-		"ts-loader": "^9.2.6",
 		"typescript": "^5.8.3",
 		"typescript-eslint": "^8.0.0",
-		"webpack": "^5.68.0",
-		"webpack-cli": "^4.9.2"
-	},
-	"overrides": {
-		"webpack": {
-			"@types/eslint-scope": "^9.1.0"
-		}
+		"vite": "^8.3.0"
 	},
 	"lint-staged": {
 		"*.md": "markdownlint",
@@ -101,10 +93,13 @@
 	"scripts": {
 		"lint": "eslint . && markdownlint **/*.md --ignore node_modules",
 		"vscode:prepublish": "npm run package",
-		"webpack": "webpack --mode development --config-name extension --config-name webviews",
-		"webpack-watch": "webpack --mode development --watch --config-name extension --config-name webviews",
-		"package": "webpack --mode production --devtool hidden-source-map --config-name extension --config-name webviews",
-		"test-compile": "tsc -p ./src && tsc -p ./webviews/test && npm run webpack",
+		"vite": "node scripts/vite-build.mts --mode development",
+		"vite-watch": "node scripts/vite-build.mts --mode development --watch",
+		"typecheck": "tsc --noEmit -p ./src && tsc --noEmit -p ./webviews && tsc -p ./tsconfig.vite.json",
+		"typecheck-watch": "tsc --noEmit -p ./src --watch",
+		"typecheck-watch-webviews": "tsc --noEmit -p ./webviews --watch",
+		"package": "npm run typecheck && node scripts/vite-build.mts",
+		"test-compile": "tsc -p ./src && tsc -p ./webviews/test && npm run vite",
 		"webview-tests-compile": "cp ./webviews/listwindow/thrift ./out/webviews/listwindow/thrift -r && npm run test-compile",
 		"webview-tests": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js",
 		"webview-tests-junit": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js --reporter mocha-junit-reporter -reporter-options mochaFile=./test-results-webviews.xml --reporter-options rootSuiteTitle=Webviews --reporter-options useFullSuiteTitle=true --report-options jenkinsMode=true",
@@ -1045,7 +1040,6 @@
 								"description": "Absolute path to a .out file to debug.",
 								"default": "${workspaceFolder}/Debug/Exe/ewproj.out"
 							},
-
 							"stopOnEntry": {
 								"type": "boolean",
 								"description": "!DEPRECATED, use stopOnSymbol instead!\nAutomatically stop after launch.",
