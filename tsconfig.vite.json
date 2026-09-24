@@ -5,6 +5,7 @@
         "module": "ESNext",
         "moduleResolution": "bundler",
         "noEmit": true,
+        "allowImportingTsExtensions": true,
         // Node runs these files as-is, so they must use syntax that node can strip.
         "erasableSyntaxOnly": true
     },
