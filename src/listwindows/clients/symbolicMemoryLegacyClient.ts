@@ -9,7 +9,7 @@ import {
 } from "./listwindowBackendClient";
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ToolbarItemType } from "../../../webviews/shared/rendering/toolbar/toolbarConstants";
-import * as Q from "q";
+
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as SymbolicMemory from "iar-vsc-common/thrift/bindings/SymbolicMemory";
 import { PropertyTreeItem } from "iar-vsc-common/thrift/bindings/shared_types";
@@ -89,34 +89,34 @@ export class SymbolicMemoryClient extends LegacyListwindowClient<SymbolicMemory.
 
     private doNext() {
         return this.withClient<boolean>(c => {
-            return c.service.nextSymbol().then(() => Q.resolve(true));
+            return c.service.nextSymbol().then(() => Promise.resolve(true));
         }, false);
     }
 
     private doPrevious() {
         return this.withClient<boolean>(c => {
-            return c.service.prevSymbol().then(() => Q.resolve(true));
+            return c.service.prevSymbol().then(() => Promise.resolve(true));
         }, false);
     }
 
     private goTo(tree: PropertyTreeItem) {
         const adress = tree.children[1]?.value as string;
         return this.withClient<boolean>(c => {
-            return c.service.navigate(adress).then(() => Q.resolve(true));
+            return c.service.navigate(adress).then(() => Promise.resolve(true));
         }, false);
     }
 
     private setMemoryLocation(tree: PropertyTreeItem) {
         const location = tree.children[1]?.value as string;
         return this.withClient<boolean>(c => {
-            return c.service.setZone(location).then(() => Q.resolve(true));
+            return c.service.setZone(location).then(() => Promise.resolve(true));
         }, false);
     }
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve().then(async() => {
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve().then(async() => {
             const items = await this.getItems();
-            return Q.resolve(items);
+            return Promise.resolve(items);
         });
     }
 }

@@ -3,9 +3,14 @@
 //
 // DO NOT EDIT UNLESS YOU ARE SURE THAT YOU KNOW WHAT YOU ARE DOING
 //
-if (typeof Int64 === 'undefined' && typeof require === 'function') {
-  var Int64 = require('node-int64');
-}
+"use strict";
+
+var thrift = require('thrift');
+var Thrift = thrift.Thrift;
+var Q = thrift.Q;
+var Int64 = require('node-int64');
+
+var shared_ttypes = require('./shared_types');
 
 
 var ttypes = module.exports = {};
@@ -28,6 +33,8 @@ ttypes.OptionType = {
   'PreprocessorSymbols' : 5
 };
 var OptionError = module.exports.OptionError = function(args) {
+  Thrift.TException.call(this, "OptionError");
+  this.name = "OptionError";
   this.errorCode = null;
   this.detailMessage = null;
   if (args) {
@@ -53,14 +60,14 @@ OptionError.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.I32) {
-        this.errorCode = input.readI32().value;
+        this.errorCode = input.readI32();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.detailMessage = input.readString().value;
+        this.detailMessage = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -124,28 +131,28 @@ OptionDefinition.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.name = input.readString().value;
+        this.name = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 3:
       if (ftype == Thrift.Type.I32) {
-        this.type = input.readI32().value;
+        this.type = input.readI32();
       } else {
         input.skip(ftype);
       }
       break;
       case 4:
       if (ftype == Thrift.Type.STRING) {
-        this.enumeratedOptionTypeId = input.readString().value;
+        this.enumeratedOptionTypeId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -211,14 +218,14 @@ EnumeratedOptionValue.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.label = input.readString().value;
+        this.label = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -274,7 +281,7 @@ EnumeratedOptionType.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -361,14 +368,14 @@ OptionConfiguration.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.name = input.readString().value;
+        this.name = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -379,15 +386,10 @@ OptionConfiguration.prototype.read = function(input) {
         var _rtmp36 = input.readMapBegin();
         var _size5 = _rtmp36.size || 0;
         for (var _i7 = 0; _i7 < _size5; ++_i7) {
-          if (_i7 > 0 ) {
-            if (input.rstack.length > input.rpos[input.rpos.length -1] + 1) {
-              input.rstack.pop();
-            }
-          }
           var key8 = null;
           var val9 = null;
-          key8 = input.readString().value;
-          val9 = input.readString().value;
+          key8 = input.readString();
+          val9 = input.readString();
           this.optionValues[key8] = val9;
         }
         input.readMapEnd();
@@ -402,7 +404,7 @@ OptionConfiguration.prototype.read = function(input) {
         var _size10 = _rtmp311.size || 0;
         for (var _i12 = 0; _i12 < _size10; ++_i12) {
           var elem13 = null;
-          elem13 = input.readString().value;
+          elem13 = input.readString();
           this.parentConfigurationIds.push(elem13);
         }
         input.readListEnd();
@@ -490,21 +492,21 @@ OptionPresentation.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.optionId = input.readString().value;
+        this.optionId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.enabledCondition = input.readString().value;
+        this.enabledCondition = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 3:
       if (ftype == Thrift.Type.STRING) {
-        this.enumeratedOptionFilter = input.readString().value;
+        this.enumeratedOptionFilter = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -565,7 +567,7 @@ OptionCategory.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.name = input.readString().value;
+        this.name = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -648,14 +650,14 @@ ConfigurationPresentation.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.configurationId = input.readString().value;
+        this.configurationId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -755,21 +757,21 @@ ToolDefinition.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.name = input.readString().value;
+        this.name = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 3:
       if (ftype == Thrift.Type.STRING) {
-        this.executableName = input.readString().value;
+        this.executableName = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -781,7 +783,7 @@ ToolDefinition.prototype.read = function(input) {
         var _size27 = _rtmp328.size || 0;
         for (var _i29 = 0; _i29 < _size27; ++_i29) {
           var elem30 = null;
-          elem30 = input.readString().value;
+          elem30 = input.readString();
           this.inputExtensions.push(elem30);
         }
         input.readListEnd();
@@ -796,7 +798,7 @@ ToolDefinition.prototype.read = function(input) {
         var _size31 = _rtmp332.size || 0;
         for (var _i33 = 0; _i33 < _size31; ++_i33) {
           var elem34 = null;
-          elem34 = input.readString().value;
+          elem34 = input.readString();
           this.outputExtensions.push(elem34);
         }
         input.readListEnd();
@@ -806,7 +808,7 @@ ToolDefinition.prototype.read = function(input) {
       break;
       case 6:
       if (ftype == Thrift.Type.BOOL) {
-        this.isTargetTool = input.readBool().value;
+        this.isTargetTool = input.readBool();
       } else {
         input.skip(ftype);
       }
@@ -904,14 +906,14 @@ Toolchain.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.name = input.readString().value;
+        this.name = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1027,21 +1029,21 @@ VerifierError.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.optionId = input.readString().value;
+        this.optionId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.configurationId = input.readString().value;
+        this.configurationId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 3:
       if (ftype == Thrift.Type.STRING) {
-        this.errorMessage = input.readString().value;
+        this.errorMessage = input.readString();
       } else {
         input.skip(ftype);
       }

@@ -4,7 +4,7 @@
 import { DebugEvent, LogEvent, InspectionContextChangedEvent, BaseContextChangedEvent, DkNotifyConstant } from "iar-vsc-common/thrift/bindings/cspy_types";
 import { ThriftServiceHandler } from "iar-vsc-common/thrift/thriftUtils";
 import * as DebugEventListener from "iar-vsc-common/thrift/bindings/DebugEventListener";
-import * as Q from "q";
+
 
 type EventCallback<T> = (event: T) => void;
 
@@ -57,13 +57,13 @@ export class DebugEventListenerHandler implements ThriftServiceHandler<DebugEven
     /**
      * Called whenever a debug event happens. See DkNotifySubscriber#Notify.
      */
-    postDebugEvent(event: DebugEvent): Q.Promise<void> {
+    postDebugEvent(event: DebugEvent): Promise<void> {
         const callbacks = this.debugEventCallbacks.get(event.note);
         if (callbacks) {
             // Iterate over a copy to allow callbacks to add/remove themselves while iterating
             [...callbacks].forEach((callback: EventCallback<DebugEvent>) => callback(event));
         }
-        return Q.resolve();
+        return Promise.resolve();
     }
 
     /**
@@ -71,24 +71,24 @@ export class DebugEventListenerHandler implements ThriftServiceHandler<DebugEven
      * client has actually recevied the message before proceeding. This will
      * otherwise prevent e.g. fatal error messages from being seen.
      */
-    postLogEvent(event: LogEvent): Q.Promise<void> {
+    postLogEvent(event: LogEvent): Promise<void> {
         this.logEventCallbacks.forEach(callback => callback(event));
-        return Q.resolve();
+        return Promise.resolve();
     }
 
     /**
      * Triggered on kDkInspectionContextChanged.
      */
-    postInspectionContextChangedEvent(_event: InspectionContextChangedEvent): Q.Promise<void> {
-        return Q.resolve();
+    postInspectionContextChangedEvent(_event: InspectionContextChangedEvent): Promise<void> {
+        return Promise.resolve();
     }
 
 
     /**
      * Triggered on kDkBaseContextChanged.
      */
-    postBaseContextChangedEvent(_event: BaseContextChangedEvent): Q.Promise<void> {
-        return Q.resolve();
+    postBaseContextChangedEvent(_event: BaseContextChangedEvent): Promise<void> {
+        return Promise.resolve();
     }
 
 }

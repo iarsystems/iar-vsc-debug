@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import * as Q from "q";
+
 import * as ttypes from "iar-vsc-common/thrift/bindings/timeline_types";
 import DbuTimelineDataAvailableNotification = ttypes.DbuTimelineDataAvailableNotification
 import DbuTimelineChannelAvailableNotification = ttypes.DbuTimelineChannelAvailableNotification
@@ -18,23 +18,23 @@ import { ThriftServiceHandler } from "iar-vsc-common/thrift/thriftUtils";
  * frontend is available (see VSC-309).
  */
 export class TimelineFrontendHandler implements ThriftServiceHandler<TimelineFrontend.Client> {
-    dataAvailable(_note: DbuTimelineDataAvailableNotification, _partnerNamespace: string): Q.Promise<void> {
-        return Q.resolve();
+    dataAvailable(_note: DbuTimelineDataAvailableNotification, _partnerNamespace: string): Promise<void> {
+        return Promise.resolve();
     }
 
-    channelAvailable(_note: DbuTimelineChannelAvailableNotification, _partnerNamespace: string): Q.Promise<void> {
-        return Q.resolve();
+    channelAvailable(_note: DbuTimelineChannelAvailableNotification, _partnerNamespace: string): Promise<void> {
+        return Promise.resolve();
     }
 
-    channelRemoved(_note: DbuTimelineChannelRemovedNotification, _partnerNamespace: string): Q.Promise<void> {
-        return Q.resolve();
+    channelRemoved(_note: DbuTimelineChannelRemovedNotification, _partnerNamespace: string): Promise<void> {
+        return Promise.resolve();
     }
 
-    cpuClockChanged(_note: DbuTimelineCpuClockChangedNotification, _partnerNamespace: string): Q.Promise<void> {
-        return Q.resolve();
+    cpuClockChanged(_note: DbuTimelineCpuClockChangedNotification, _partnerNamespace: string): Promise<void> {
+        return Promise.resolve();
     }
 
-    enablementChanged(_note: DbuTimelineEnablementChangedNotification, _partnerNamespace: string): Q.Promise<void> {
-        return Q.resolve();
+    enablementChanged(_note: DbuTimelineEnablementChangedNotification, _partnerNamespace: string): Promise<void> {
+        return Promise.resolve();
     }
 }

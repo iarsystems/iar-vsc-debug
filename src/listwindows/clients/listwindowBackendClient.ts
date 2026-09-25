@@ -2,7 +2,6 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-import * as Q from "q";
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ThriftServiceRegistry } from "iar-vsc-common/thrift/thriftServiceRegistry";
@@ -22,7 +21,7 @@ import { ListwindowController } from "../listwindowController";
  */
 export abstract class ToolbarInterface {
     /** Get the full abstract definition of a toolbar */
-    public abstract getToolbarDefinition(): Q.Promise<PropertyTreeItem>;
+    public abstract getToolbarDefinition(): Promise<PropertyTreeItem>;
     /** Interact wit ha toolbar item. The tree consists of two children
      *  - int0 which for a value != 0 will treat the set command as final,
      *  - str0 which is the string value.
@@ -30,13 +29,13 @@ export abstract class ToolbarInterface {
     public abstract setToolbarItemValue(
         id: string,
         tree: PropertyTreeItem,
-    ): Q.Promise<boolean>;
+    ): Promise<boolean>;
     /** Get the current state of an toolbar item */
     public abstract getToolbarItemState(
         id: string,
-    ): Q.Promise<ToolbarItemState>;
+    ): Promise<ToolbarItemState>;
     /** The tooltip to show when hovering a toolbar item. */
-    public abstract getToolbarItemTooltip(id: string): Q.Promise<string>;
+    public abstract getToolbarItemTooltip(id: string): Promise<string>;
     /** Connect a controller to the toolbar */
     public abstract connectController(controller: ListwindowController): void;
 }
@@ -71,13 +70,13 @@ export abstract class AbstractListwindowClient<
     }
 
     protected withClient<U>(
-        callback: (c: ThriftClient<T>) => Q.Promise<U>,
+        callback: (c: ThriftClient<T>) => Promise<U>,
         def: U,
-    ): Q.Promise<U> {
+    ): Promise<U> {
         if (this.client) {
             return callback(this.client);
         }
-        return Q.resolve(def);
+        return Promise.resolve(def);
     }
 }
 
@@ -98,29 +97,29 @@ export class GenericListwindowClient extends AbstractListwindowClient<ListWindow
         );
     }
 
-    public getToolbarDefinition(): Q.Promise<PropertyTreeItem> {
+    public getToolbarDefinition(): Promise<PropertyTreeItem> {
         if (this.client) {
             return this.client.service.getToolbarDefinition();
         }
-        return Q.resolve(new PropertyTreeItem());
+        return Promise.resolve(new PropertyTreeItem());
     }
 
     public setToolbarItemValue(
         id: string,
         tree: PropertyTreeItem,
-    ): Q.Promise<boolean> {
+    ): Promise<boolean> {
         if (this.client) {
             return this.client.service.setToolbarItemValue(id, tree);
         }
-        return Q.resolve(false);
+        return Promise.resolve(false);
     }
-    public getToolbarItemState(id: string): Q.Promise<ToolbarItemState> {
+    public getToolbarItemState(id: string): Promise<ToolbarItemState> {
         if (this.client) {
             return this.client.service.getToolbarItemState(id);
         }
-        return Q.resolve(new ToolbarItemState());
+        return Promise.resolve(new ToolbarItemState());
     }
-    public getToolbarItemTooltip(id: string): Q.Promise<string> {
+    public getToolbarItemTooltip(id: string): Promise<string> {
         return this.withClient(c => {
             return c.service.getToolbarItemTooltip(id);
         }, "");
@@ -134,7 +133,7 @@ export class GenericListwindowClient extends AbstractListwindowClient<ListWindow
 // in legacy mode.
 export interface LegacyToolbarItem extends ToolbarItem {
     tooltip?: string;
-    callback?: (tree: PropertyTreeItem) => Q.Promise<boolean>;
+    callback?: (tree: PropertyTreeItem) => Promise<boolean>;
     state?: () => Promise<ToolbarItemState>;
 }
 
@@ -172,28 +171,28 @@ export abstract class LegacyListwindowClient<
         return LegacyUtils.packDescription(toolbarItems);
     }
 
-    public getToolbarItemTooltip(id: string): Q.Promise<string> {
+    public getToolbarItemTooltip(id: string): Promise<string> {
         const item = this.toolbarItems.find(item => {
             return item.id === id;
         });
-        return Q.resolve(item === undefined ? "" : item.tooltip);
+        return Promise.resolve(item?.tooltip ?? "");
     }
 
     // Entrypoint for the interface.
-    public getToolbarDefinition(): Q.Promise<PropertyTreeItem> {
+    public getToolbarDefinition(): Promise<PropertyTreeItem> {
         return this.getDescription().then(tree => {
-            return Q.resolve(unpackTree(this.packDescription(tree)));
+            return Promise.resolve(unpackTree(this.packDescription(tree)));
         });
     }
 
     // Implemented by subclasses to provide the description for
     // toolbar.
-    abstract getDescription(): Q.Promise<LegacyToolbarItem[]>;
+    abstract getDescription(): Promise<LegacyToolbarItem[]>;
 
     public setToolbarItemValue(
         id: string,
         tree: PropertyTreeItem,
-    ): Q.Promise<boolean> {
+    ): Promise<boolean> {
         const item = this.toolbarItems.find(item => {
             return item.id === id;
         });
@@ -207,17 +206,17 @@ export abstract class LegacyListwindowClient<
             );
             return res;
         }
-        return Q.resolve(false);
+        return Promise.resolve(false);
     }
 
-    public getToolbarItemState(id: string): Q.Promise<ToolbarItemState> {
+    public getToolbarItemState(id: string): Promise<ToolbarItemState> {
         const item = this.toolbarItems.find(item => {
             return item.id === id;
         });
         if (item !== undefined && item.state !== undefined) {
-            return Q.resolve(item.state());
+            return Promise.resolve(item.state());
         }
-        return Q.resolve(
+        return Promise.resolve(
             new ToolbarItemState({
                 enabled: true,
                 visible: true,
@@ -242,8 +241,8 @@ export class NullClient extends LegacyListwindowClient<ListWindowBackend.Client>
         );
     }
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve([]);
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve([]);
     }
 }
 

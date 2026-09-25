@@ -41,7 +41,7 @@ export class CspyMemoryService implements Disposable.Disposable {
         const parsedAddress = BigInt(address);
         const addr = add(new Int64(parsedAddress.toString(16)), offset);
         const buf = Buffer.from(data, "base64");
-        await this.memory.service.writeMemory(new Location({ zone: new Zone({id: -1}), address: addr}), 1, 8, buf.length, buf as unknown as string);
+        await this.memory.service.writeMemory(new Location({ zone: new Zone({id: -1}), address: addr}), 1, 8, buf.length, buf);
         return buf.length;
     }
 

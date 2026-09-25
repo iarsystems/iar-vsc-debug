@@ -9,7 +9,7 @@ import {
 } from "./listwindowBackendClient";
 import { ThriftClient } from "iar-vsc-common/thrift/thriftClient";
 import { ToolbarItemType } from "../../../webviews/shared/rendering/toolbar/toolbarConstants";
-import * as Q from "q";
+
 import * as ListWindowBackend from "iar-vsc-common/thrift/bindings/ListWindowBackend";
 import * as Stack from "iar-vsc-common/thrift/bindings/Stack";
 import { PropertyTreeItem } from "iar-vsc-common/thrift/bindings/shared_types";
@@ -59,14 +59,14 @@ export class StackClient extends LegacyListwindowClient<Stack.Client> {
     private setStack(tree: PropertyTreeItem) {
         const stack = tree.children[1]?.value as string;
         return this.withClient<boolean>(c => {
-            return c.service.setStack(stack).then(() => Q.resolve(true));
+            return c.service.setStack(stack).then(() => Promise.resolve(true));
         }, false);
     }
 
-    getDescription(): Q.Promise<LegacyToolbarItem[]> {
-        return Q.resolve().then(async() => {
+    getDescription(): Promise<LegacyToolbarItem[]> {
+        return Promise.resolve().then(async() => {
             const items = await this.getItems();
-            return Q.resolve(items);
+            return Promise.resolve(items);
         });
     }
 }

@@ -3,11 +3,17 @@
 //
 // DO NOT EDIT UNLESS YOU ARE SURE THAT YOU KNOW WHAT YOU ARE DOING
 //
-if (typeof Int64 === 'undefined' && typeof require === 'function') {
-  var Int64 = require('node-int64');
-}
+"use strict";
+
+var thrift = require('thrift');
+var Thrift = thrift.Thrift;
+var Q = thrift.Q;
+var Int64 = require('node-int64');
+
+var shared_ttypes = require('./shared_types');
 
 
+var ttypes = require('./optionmanager_types');
 //HELPER FUNCTIONS AND STRUCTURES
 
 var OptionManager_getOptionDefinition_args = function(args) {
@@ -31,7 +37,7 @@ OptionManager_getOptionDefinition_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -362,7 +368,7 @@ OptionManager_getConfigurationPresentation_args.prototype.read = function(input)
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -496,7 +502,7 @@ OptionManager_removeConfigurationPresentation_args.prototype.read = function(inp
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -601,7 +607,7 @@ OptionManager_getOptionConfiguration_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -720,7 +726,7 @@ OptionManager_removeOptionConfiguration_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -942,7 +948,7 @@ OptionManager_getTool_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1065,14 +1071,14 @@ OptionManager_getToolCommandLine_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.toolId = input.readString().value;
+        this.toolId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1137,7 +1143,7 @@ OptionManager_getToolCommandLine_result.prototype.read = function(input) {
         var _size57 = _rtmp358.size || 0;
         for (var _i59 = 0; _i59 < _size57; ++_i59) {
           var elem60 = null;
-          elem60 = input.readString().value;
+          elem60 = input.readString();
           this.success.push(elem60);
         }
         input.readListEnd();
@@ -1211,14 +1217,14 @@ OptionManager_getOptionValue_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.optionId = input.readString().value;
+        this.optionId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1278,7 +1284,7 @@ OptionManager_getOptionValue_result.prototype.read = function(input) {
     switch (fid) {
       case 0:
       if (ftype == Thrift.Type.STRING) {
-        this.success = input.readString().value;
+        this.success = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1342,14 +1348,14 @@ OptionManager_getOptionValueAsString_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1409,7 +1415,7 @@ OptionManager_getOptionValueAsString_result.prototype.read = function(input) {
     switch (fid) {
       case 0:
       if (ftype == Thrift.Type.STRING) {
-        this.success = input.readString().value;
+        this.success = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1473,14 +1479,14 @@ OptionManager_getOptionValueAsBoolean_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1540,7 +1546,7 @@ OptionManager_getOptionValueAsBoolean_result.prototype.read = function(input) {
     switch (fid) {
       case 0:
       if (ftype == Thrift.Type.BOOL) {
-        this.success = input.readBool().value;
+        this.success = input.readBool();
       } else {
         input.skip(ftype);
       }
@@ -1604,14 +1610,14 @@ OptionManager_getOptionValueAsEnumerated_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1671,7 +1677,7 @@ OptionManager_getOptionValueAsEnumerated_result.prototype.read = function(input)
     switch (fid) {
       case 0:
       if (ftype == Thrift.Type.STRING) {
-        this.success = input.readString().value;
+        this.success = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1735,14 +1741,14 @@ OptionManager_getOptionValueAsStringList_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.configId = input.readString().value;
+        this.configId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -1807,7 +1813,7 @@ OptionManager_getOptionValueAsStringList_result.prototype.read = function(input)
         var _size62 = _rtmp363.size || 0;
         for (var _i64 = 0; _i64 < _size62; ++_i64) {
           var elem65 = null;
-          elem65 = input.readString().value;
+          elem65 = input.readString();
           this.success.push(elem65);
         }
         input.readListEnd();
@@ -1877,7 +1883,7 @@ OptionManager_getEnumeratedType_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.enumeratedTypeId = input.readString().value;
+        this.enumeratedTypeId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -2000,14 +2006,14 @@ OptionManager_evaluateCondition_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.conditionId = input.readString().value;
+        this.conditionId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.configurationId = input.readString().value;
+        this.configurationId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -2067,7 +2073,7 @@ OptionManager_evaluateCondition_result.prototype.read = function(input) {
     switch (fid) {
       case 0:
       if (ftype == Thrift.Type.BOOL) {
-        this.success = input.readBool().value;
+        this.success = input.readBool();
       } else {
         input.skip(ftype);
       }
@@ -2135,21 +2141,21 @@ OptionManager_evaluateEnumeratedOptionFilter_args.prototype.read = function(inpu
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.filterId = input.readString().value;
+        this.filterId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 2:
       if (ftype == Thrift.Type.STRING) {
-        this.configurationId = input.readString().value;
+        this.configurationId = input.readString();
       } else {
         input.skip(ftype);
       }
       break;
       case 3:
       if (ftype == Thrift.Type.STRING) {
-        this.optionId = input.readString().value;
+        this.optionId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -2396,7 +2402,7 @@ OptionManager_removeOption_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.optionId = input.readString().value;
+        this.optionId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -2607,7 +2613,7 @@ OptionManager_removeTool_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.id = input.readString().value;
+        this.id = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -2818,7 +2824,7 @@ OptionManager_removeEnumeratedType_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.typeId = input.readString().value;
+        this.typeId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -3029,7 +3035,7 @@ OptionManager_removeToolchain_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.toolchainId = input.readString().value;
+        this.toolchainId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -3134,7 +3140,7 @@ OptionManager_getToolchain_args.prototype.read = function(input) {
     switch (fid) {
       case 1:
       if (ftype == Thrift.Type.STRING) {
-        this.toolchainId = input.readString().value;
+        this.toolchainId = input.readString();
       } else {
         input.skip(ftype);
       }
@@ -3341,1050 +3347,1083 @@ OptionManager_getToolchains_result.prototype.write = function(output) {
   return;
 };
 
-var OptionManagerClient = exports.Client = function(input, output) {
-  this.input = input;
-  this.output = (!output) ? input : output;
-  this.seqid = 0;
+var OptionManagerClient = exports.Client = function(output, pClass) {
+  this.output = output;
+  this.pClass = pClass;
+  this._seqid = 0;
+  this._reqs = {};
 };
 OptionManagerClient.prototype = {};
+OptionManagerClient.prototype.seqid = function() { return this._seqid; };
+OptionManagerClient.prototype.new_seqid = function() { return this._seqid += 1; };
 
 OptionManagerClient.prototype.getOptionDefinition = function(id, callback) {
-  this.send_getOptionDefinition(id, callback); 
-  if (!callback) {
-    return this.recv_getOptionDefinition();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionDefinition(id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionDefinition(id);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionDefinition = function(id, callback) {
+OptionManagerClient.prototype.send_getOptionDefinition = function(id) {
+  var output = new this.pClass(this.output);
   var params = {
     id: id
   };
   var args = new OptionManager_getOptionDefinition_args(params);
   try {
-    this.output.writeMessageBegin('getOptionDefinition', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionDefinition();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionDefinition', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionDefinition = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionDefinition = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionDefinition_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionDefinition failed: unknown result';
+  return callback('getOptionDefinition failed: unknown result');
 };
 
 OptionManagerClient.prototype.addConfiguration = function(config, callback) {
-  this.send_addConfiguration(config, callback); 
-  if (!callback) {
-  this.recv_addConfiguration();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_addConfiguration(config);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_addConfiguration(config);
   }
 };
 
-OptionManagerClient.prototype.send_addConfiguration = function(config, callback) {
+OptionManagerClient.prototype.send_addConfiguration = function(config) {
+  var output = new this.pClass(this.output);
   var params = {
     config: config
   };
   var args = new OptionManager_addConfiguration_args(params);
   try {
-    this.output.writeMessageBegin('addConfiguration', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_addConfiguration();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('addConfiguration', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_addConfiguration = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_addConfiguration = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_addConfiguration_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.addConfigurationPresentation = function(configPresentation, callback) {
-  this.send_addConfigurationPresentation(configPresentation, callback); 
-  if (!callback) {
-  this.recv_addConfigurationPresentation();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_addConfigurationPresentation(configPresentation);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_addConfigurationPresentation(configPresentation);
   }
 };
 
-OptionManagerClient.prototype.send_addConfigurationPresentation = function(configPresentation, callback) {
+OptionManagerClient.prototype.send_addConfigurationPresentation = function(configPresentation) {
+  var output = new this.pClass(this.output);
   var params = {
     configPresentation: configPresentation
   };
   var args = new OptionManager_addConfigurationPresentation_args(params);
   try {
-    this.output.writeMessageBegin('addConfigurationPresentation', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_addConfigurationPresentation();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('addConfigurationPresentation', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_addConfigurationPresentation = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_addConfigurationPresentation = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_addConfigurationPresentation_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.getConfigurationPresentation = function(configId, callback) {
-  this.send_getConfigurationPresentation(configId, callback); 
-  if (!callback) {
-    return this.recv_getConfigurationPresentation();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getConfigurationPresentation(configId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getConfigurationPresentation(configId);
   }
 };
 
-OptionManagerClient.prototype.send_getConfigurationPresentation = function(configId, callback) {
+OptionManagerClient.prototype.send_getConfigurationPresentation = function(configId) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId
   };
   var args = new OptionManager_getConfigurationPresentation_args(params);
   try {
-    this.output.writeMessageBegin('getConfigurationPresentation', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getConfigurationPresentation();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getConfigurationPresentation', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getConfigurationPresentation = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getConfigurationPresentation = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getConfigurationPresentation_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getConfigurationPresentation failed: unknown result';
+  return callback('getConfigurationPresentation failed: unknown result');
 };
 
 OptionManagerClient.prototype.removeConfigurationPresentation = function(id, callback) {
-  this.send_removeConfigurationPresentation(id, callback); 
-  if (!callback) {
-  this.recv_removeConfigurationPresentation();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_removeConfigurationPresentation(id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_removeConfigurationPresentation(id);
   }
 };
 
-OptionManagerClient.prototype.send_removeConfigurationPresentation = function(id, callback) {
+OptionManagerClient.prototype.send_removeConfigurationPresentation = function(id) {
+  var output = new this.pClass(this.output);
   var params = {
     id: id
   };
   var args = new OptionManager_removeConfigurationPresentation_args(params);
   try {
-    this.output.writeMessageBegin('removeConfigurationPresentation', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_removeConfigurationPresentation();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('removeConfigurationPresentation', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_removeConfigurationPresentation = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_removeConfigurationPresentation = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_removeConfigurationPresentation_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.getOptionConfiguration = function(id, callback) {
-  this.send_getOptionConfiguration(id, callback); 
-  if (!callback) {
-    return this.recv_getOptionConfiguration();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionConfiguration(id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionConfiguration(id);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionConfiguration = function(id, callback) {
+OptionManagerClient.prototype.send_getOptionConfiguration = function(id) {
+  var output = new this.pClass(this.output);
   var params = {
     id: id
   };
   var args = new OptionManager_getOptionConfiguration_args(params);
   try {
-    this.output.writeMessageBegin('getOptionConfiguration', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionConfiguration();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionConfiguration', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionConfiguration = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionConfiguration = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionConfiguration_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionConfiguration failed: unknown result';
+  return callback('getOptionConfiguration failed: unknown result');
 };
 
 OptionManagerClient.prototype.removeOptionConfiguration = function(id, callback) {
-  this.send_removeOptionConfiguration(id, callback); 
-  if (!callback) {
-  this.recv_removeOptionConfiguration();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_removeOptionConfiguration(id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_removeOptionConfiguration(id);
   }
 };
 
-OptionManagerClient.prototype.send_removeOptionConfiguration = function(id, callback) {
+OptionManagerClient.prototype.send_removeOptionConfiguration = function(id) {
+  var output = new this.pClass(this.output);
   var params = {
     id: id
   };
   var args = new OptionManager_removeOptionConfiguration_args(params);
   try {
-    this.output.writeMessageBegin('removeOptionConfiguration', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_removeOptionConfiguration();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('removeOptionConfiguration', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_removeOptionConfiguration = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_removeOptionConfiguration = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_removeOptionConfiguration_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.verifyOptionConfiguration = function(config, callback) {
-  this.send_verifyOptionConfiguration(config, callback); 
-  if (!callback) {
-    return this.recv_verifyOptionConfiguration();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_verifyOptionConfiguration(config);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_verifyOptionConfiguration(config);
   }
 };
 
-OptionManagerClient.prototype.send_verifyOptionConfiguration = function(config, callback) {
+OptionManagerClient.prototype.send_verifyOptionConfiguration = function(config) {
+  var output = new this.pClass(this.output);
   var params = {
     config: config
   };
   var args = new OptionManager_verifyOptionConfiguration_args(params);
   try {
-    this.output.writeMessageBegin('verifyOptionConfiguration', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_verifyOptionConfiguration();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('verifyOptionConfiguration', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_verifyOptionConfiguration = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_verifyOptionConfiguration = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_verifyOptionConfiguration_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'verifyOptionConfiguration failed: unknown result';
+  return callback('verifyOptionConfiguration failed: unknown result');
 };
 
 OptionManagerClient.prototype.getTool = function(id, callback) {
-  this.send_getTool(id, callback); 
-  if (!callback) {
-    return this.recv_getTool();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getTool(id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getTool(id);
   }
 };
 
-OptionManagerClient.prototype.send_getTool = function(id, callback) {
+OptionManagerClient.prototype.send_getTool = function(id) {
+  var output = new this.pClass(this.output);
   var params = {
     id: id
   };
   var args = new OptionManager_getTool_args(params);
   try {
-    this.output.writeMessageBegin('getTool', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getTool();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getTool', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getTool = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getTool = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getTool_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getTool failed: unknown result';
+  return callback('getTool failed: unknown result');
 };
 
 OptionManagerClient.prototype.getToolCommandLine = function(configId, toolId, callback) {
-  this.send_getToolCommandLine(configId, toolId, callback); 
-  if (!callback) {
-    return this.recv_getToolCommandLine();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getToolCommandLine(configId, toolId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getToolCommandLine(configId, toolId);
   }
 };
 
-OptionManagerClient.prototype.send_getToolCommandLine = function(configId, toolId, callback) {
+OptionManagerClient.prototype.send_getToolCommandLine = function(configId, toolId) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId,
     toolId: toolId
   };
   var args = new OptionManager_getToolCommandLine_args(params);
   try {
-    this.output.writeMessageBegin('getToolCommandLine', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getToolCommandLine();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getToolCommandLine', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getToolCommandLine = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getToolCommandLine = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getToolCommandLine_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getToolCommandLine failed: unknown result';
+  return callback('getToolCommandLine failed: unknown result');
 };
 
 OptionManagerClient.prototype.getOptionValue = function(configId, optionId, callback) {
-  this.send_getOptionValue(configId, optionId, callback); 
-  if (!callback) {
-    return this.recv_getOptionValue();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionValue(configId, optionId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionValue(configId, optionId);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionValue = function(configId, optionId, callback) {
+OptionManagerClient.prototype.send_getOptionValue = function(configId, optionId) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId,
     optionId: optionId
   };
   var args = new OptionManager_getOptionValue_args(params);
   try {
-    this.output.writeMessageBegin('getOptionValue', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionValue();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionValue', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionValue = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionValue = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionValue_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionValue failed: unknown result';
+  return callback('getOptionValue failed: unknown result');
 };
 
 OptionManagerClient.prototype.getOptionValueAsString = function(configId, id, callback) {
-  this.send_getOptionValueAsString(configId, id, callback); 
-  if (!callback) {
-    return this.recv_getOptionValueAsString();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionValueAsString(configId, id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionValueAsString(configId, id);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionValueAsString = function(configId, id, callback) {
+OptionManagerClient.prototype.send_getOptionValueAsString = function(configId, id) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId,
     id: id
   };
   var args = new OptionManager_getOptionValueAsString_args(params);
   try {
-    this.output.writeMessageBegin('getOptionValueAsString', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionValueAsString();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionValueAsString', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionValueAsString = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionValueAsString = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionValueAsString_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionValueAsString failed: unknown result';
+  return callback('getOptionValueAsString failed: unknown result');
 };
 
 OptionManagerClient.prototype.getOptionValueAsBoolean = function(configId, id, callback) {
-  this.send_getOptionValueAsBoolean(configId, id, callback); 
-  if (!callback) {
-    return this.recv_getOptionValueAsBoolean();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionValueAsBoolean(configId, id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionValueAsBoolean(configId, id);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionValueAsBoolean = function(configId, id, callback) {
+OptionManagerClient.prototype.send_getOptionValueAsBoolean = function(configId, id) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId,
     id: id
   };
   var args = new OptionManager_getOptionValueAsBoolean_args(params);
   try {
-    this.output.writeMessageBegin('getOptionValueAsBoolean', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionValueAsBoolean();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionValueAsBoolean', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionValueAsBoolean = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionValueAsBoolean = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionValueAsBoolean_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionValueAsBoolean failed: unknown result';
+  return callback('getOptionValueAsBoolean failed: unknown result');
 };
 
 OptionManagerClient.prototype.getOptionValueAsEnumerated = function(configId, id, callback) {
-  this.send_getOptionValueAsEnumerated(configId, id, callback); 
-  if (!callback) {
-    return this.recv_getOptionValueAsEnumerated();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionValueAsEnumerated(configId, id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionValueAsEnumerated(configId, id);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionValueAsEnumerated = function(configId, id, callback) {
+OptionManagerClient.prototype.send_getOptionValueAsEnumerated = function(configId, id) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId,
     id: id
   };
   var args = new OptionManager_getOptionValueAsEnumerated_args(params);
   try {
-    this.output.writeMessageBegin('getOptionValueAsEnumerated', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionValueAsEnumerated();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionValueAsEnumerated', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionValueAsEnumerated = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionValueAsEnumerated = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionValueAsEnumerated_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionValueAsEnumerated failed: unknown result';
+  return callback('getOptionValueAsEnumerated failed: unknown result');
 };
 
 OptionManagerClient.prototype.getOptionValueAsStringList = function(configId, id, callback) {
-  this.send_getOptionValueAsStringList(configId, id, callback); 
-  if (!callback) {
-    return this.recv_getOptionValueAsStringList();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getOptionValueAsStringList(configId, id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getOptionValueAsStringList(configId, id);
   }
 };
 
-OptionManagerClient.prototype.send_getOptionValueAsStringList = function(configId, id, callback) {
+OptionManagerClient.prototype.send_getOptionValueAsStringList = function(configId, id) {
+  var output = new this.pClass(this.output);
   var params = {
     configId: configId,
     id: id
   };
   var args = new OptionManager_getOptionValueAsStringList_args(params);
   try {
-    this.output.writeMessageBegin('getOptionValueAsStringList', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getOptionValueAsStringList();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getOptionValueAsStringList', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getOptionValueAsStringList = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getOptionValueAsStringList = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getOptionValueAsStringList_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getOptionValueAsStringList failed: unknown result';
+  return callback('getOptionValueAsStringList failed: unknown result');
 };
 
 OptionManagerClient.prototype.getEnumeratedType = function(enumeratedTypeId, callback) {
-  this.send_getEnumeratedType(enumeratedTypeId, callback); 
-  if (!callback) {
-    return this.recv_getEnumeratedType();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getEnumeratedType(enumeratedTypeId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getEnumeratedType(enumeratedTypeId);
   }
 };
 
-OptionManagerClient.prototype.send_getEnumeratedType = function(enumeratedTypeId, callback) {
+OptionManagerClient.prototype.send_getEnumeratedType = function(enumeratedTypeId) {
+  var output = new this.pClass(this.output);
   var params = {
     enumeratedTypeId: enumeratedTypeId
   };
   var args = new OptionManager_getEnumeratedType_args(params);
   try {
-    this.output.writeMessageBegin('getEnumeratedType', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getEnumeratedType();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getEnumeratedType', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getEnumeratedType = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getEnumeratedType = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getEnumeratedType_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getEnumeratedType failed: unknown result';
+  return callback('getEnumeratedType failed: unknown result');
 };
 
 OptionManagerClient.prototype.evaluateCondition = function(conditionId, configurationId, callback) {
-  this.send_evaluateCondition(conditionId, configurationId, callback); 
-  if (!callback) {
-    return this.recv_evaluateCondition();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_evaluateCondition(conditionId, configurationId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_evaluateCondition(conditionId, configurationId);
   }
 };
 
-OptionManagerClient.prototype.send_evaluateCondition = function(conditionId, configurationId, callback) {
+OptionManagerClient.prototype.send_evaluateCondition = function(conditionId, configurationId) {
+  var output = new this.pClass(this.output);
   var params = {
     conditionId: conditionId,
     configurationId: configurationId
   };
   var args = new OptionManager_evaluateCondition_args(params);
   try {
-    this.output.writeMessageBegin('evaluateCondition', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_evaluateCondition();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('evaluateCondition', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_evaluateCondition = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_evaluateCondition = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_evaluateCondition_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'evaluateCondition failed: unknown result';
+  return callback('evaluateCondition failed: unknown result');
 };
 
 OptionManagerClient.prototype.evaluateEnumeratedOptionFilter = function(filterId, configurationId, optionId, callback) {
-  this.send_evaluateEnumeratedOptionFilter(filterId, configurationId, optionId, callback); 
-  if (!callback) {
-    return this.recv_evaluateEnumeratedOptionFilter();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_evaluateEnumeratedOptionFilter(filterId, configurationId, optionId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_evaluateEnumeratedOptionFilter(filterId, configurationId, optionId);
   }
 };
 
-OptionManagerClient.prototype.send_evaluateEnumeratedOptionFilter = function(filterId, configurationId, optionId, callback) {
+OptionManagerClient.prototype.send_evaluateEnumeratedOptionFilter = function(filterId, configurationId, optionId) {
+  var output = new this.pClass(this.output);
   var params = {
     filterId: filterId,
     configurationId: configurationId,
@@ -4392,633 +4431,1827 @@ OptionManagerClient.prototype.send_evaluateEnumeratedOptionFilter = function(fil
   };
   var args = new OptionManager_evaluateEnumeratedOptionFilter_args(params);
   try {
-    this.output.writeMessageBegin('evaluateEnumeratedOptionFilter', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_evaluateEnumeratedOptionFilter();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('evaluateEnumeratedOptionFilter', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_evaluateEnumeratedOptionFilter = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_evaluateEnumeratedOptionFilter = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_evaluateEnumeratedOptionFilter_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'evaluateEnumeratedOptionFilter failed: unknown result';
+  return callback('evaluateEnumeratedOptionFilter failed: unknown result');
 };
 
 OptionManagerClient.prototype.addOptionDefinition = function(optionDefinition, callback) {
-  this.send_addOptionDefinition(optionDefinition, callback); 
-  if (!callback) {
-  this.recv_addOptionDefinition();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_addOptionDefinition(optionDefinition);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_addOptionDefinition(optionDefinition);
   }
 };
 
-OptionManagerClient.prototype.send_addOptionDefinition = function(optionDefinition, callback) {
+OptionManagerClient.prototype.send_addOptionDefinition = function(optionDefinition) {
+  var output = new this.pClass(this.output);
   var params = {
     optionDefinition: optionDefinition
   };
   var args = new OptionManager_addOptionDefinition_args(params);
   try {
-    this.output.writeMessageBegin('addOptionDefinition', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_addOptionDefinition();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('addOptionDefinition', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_addOptionDefinition = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_addOptionDefinition = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_addOptionDefinition_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.removeOption = function(optionId, callback) {
-  this.send_removeOption(optionId, callback); 
-  if (!callback) {
-  this.recv_removeOption();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_removeOption(optionId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_removeOption(optionId);
   }
 };
 
-OptionManagerClient.prototype.send_removeOption = function(optionId, callback) {
+OptionManagerClient.prototype.send_removeOption = function(optionId) {
+  var output = new this.pClass(this.output);
   var params = {
     optionId: optionId
   };
   var args = new OptionManager_removeOption_args(params);
   try {
-    this.output.writeMessageBegin('removeOption', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_removeOption();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('removeOption', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_removeOption = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_removeOption = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_removeOption_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.addTool = function(tool, callback) {
-  this.send_addTool(tool, callback); 
-  if (!callback) {
-  this.recv_addTool();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_addTool(tool);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_addTool(tool);
   }
 };
 
-OptionManagerClient.prototype.send_addTool = function(tool, callback) {
+OptionManagerClient.prototype.send_addTool = function(tool) {
+  var output = new this.pClass(this.output);
   var params = {
     tool: tool
   };
   var args = new OptionManager_addTool_args(params);
   try {
-    this.output.writeMessageBegin('addTool', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_addTool();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('addTool', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_addTool = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_addTool = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_addTool_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.removeTool = function(id, callback) {
-  this.send_removeTool(id, callback); 
-  if (!callback) {
-  this.recv_removeTool();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_removeTool(id);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_removeTool(id);
   }
 };
 
-OptionManagerClient.prototype.send_removeTool = function(id, callback) {
+OptionManagerClient.prototype.send_removeTool = function(id) {
+  var output = new this.pClass(this.output);
   var params = {
     id: id
   };
   var args = new OptionManager_removeTool_args(params);
   try {
-    this.output.writeMessageBegin('removeTool', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_removeTool();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('removeTool', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_removeTool = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_removeTool = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_removeTool_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.addEnumeratedType = function(type, callback) {
-  this.send_addEnumeratedType(type, callback); 
-  if (!callback) {
-  this.recv_addEnumeratedType();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_addEnumeratedType(type);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_addEnumeratedType(type);
   }
 };
 
-OptionManagerClient.prototype.send_addEnumeratedType = function(type, callback) {
+OptionManagerClient.prototype.send_addEnumeratedType = function(type) {
+  var output = new this.pClass(this.output);
   var params = {
     type: type
   };
   var args = new OptionManager_addEnumeratedType_args(params);
   try {
-    this.output.writeMessageBegin('addEnumeratedType', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_addEnumeratedType();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('addEnumeratedType', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_addEnumeratedType = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_addEnumeratedType = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_addEnumeratedType_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.removeEnumeratedType = function(typeId, callback) {
-  this.send_removeEnumeratedType(typeId, callback); 
-  if (!callback) {
-  this.recv_removeEnumeratedType();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_removeEnumeratedType(typeId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_removeEnumeratedType(typeId);
   }
 };
 
-OptionManagerClient.prototype.send_removeEnumeratedType = function(typeId, callback) {
+OptionManagerClient.prototype.send_removeEnumeratedType = function(typeId) {
+  var output = new this.pClass(this.output);
   var params = {
     typeId: typeId
   };
   var args = new OptionManager_removeEnumeratedType_args(params);
   try {
-    this.output.writeMessageBegin('removeEnumeratedType', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_removeEnumeratedType();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('removeEnumeratedType', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_removeEnumeratedType = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_removeEnumeratedType = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_removeEnumeratedType_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.addToolchain = function(toolchain, callback) {
-  this.send_addToolchain(toolchain, callback); 
-  if (!callback) {
-  this.recv_addToolchain();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_addToolchain(toolchain);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_addToolchain(toolchain);
   }
 };
 
-OptionManagerClient.prototype.send_addToolchain = function(toolchain, callback) {
+OptionManagerClient.prototype.send_addToolchain = function(toolchain) {
+  var output = new this.pClass(this.output);
   var params = {
     toolchain: toolchain
   };
   var args = new OptionManager_addToolchain_args(params);
   try {
-    this.output.writeMessageBegin('addToolchain', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_addToolchain();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('addToolchain', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_addToolchain = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_addToolchain = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_addToolchain_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.removeToolchain = function(toolchainId, callback) {
-  this.send_removeToolchain(toolchainId, callback); 
-  if (!callback) {
-  this.recv_removeToolchain();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_removeToolchain(toolchainId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_removeToolchain(toolchainId);
   }
 };
 
-OptionManagerClient.prototype.send_removeToolchain = function(toolchainId, callback) {
+OptionManagerClient.prototype.send_removeToolchain = function(toolchainId) {
+  var output = new this.pClass(this.output);
   var params = {
     toolchainId: toolchainId
   };
   var args = new OptionManager_removeToolchain_args(params);
   try {
-    this.output.writeMessageBegin('removeToolchain', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_removeToolchain();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('removeToolchain', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_removeToolchain = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_removeToolchain = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_removeToolchain_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
-  return;
+  callback(null);
 };
 
 OptionManagerClient.prototype.getToolchain = function(toolchainId, callback) {
-  this.send_getToolchain(toolchainId, callback); 
-  if (!callback) {
-    return this.recv_getToolchain();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getToolchain(toolchainId);
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getToolchain(toolchainId);
   }
 };
 
-OptionManagerClient.prototype.send_getToolchain = function(toolchainId, callback) {
+OptionManagerClient.prototype.send_getToolchain = function(toolchainId) {
+  var output = new this.pClass(this.output);
   var params = {
     toolchainId: toolchainId
   };
   var args = new OptionManager_getToolchain_args(params);
   try {
-    this.output.writeMessageBegin('getToolchain', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getToolchain();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getToolchain', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getToolchain = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getToolchain = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getToolchain_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getToolchain failed: unknown result';
+  return callback('getToolchain failed: unknown result');
 };
 
 OptionManagerClient.prototype.getToolchains = function(callback) {
-  this.send_getToolchains(callback); 
-  if (!callback) {
-    return this.recv_getToolchains();
+  this._seqid = this.new_seqid();
+  if (callback === undefined) {
+    var _defer = Q.defer();
+    this._reqs[this.seqid()] = function(error, result) {
+      if (error) {
+        _defer.reject(error);
+      } else {
+        _defer.resolve(result);
+      }
+    };
+    this.send_getToolchains();
+    return _defer.promise;
+  } else {
+    this._reqs[this.seqid()] = callback;
+    this.send_getToolchains();
   }
 };
 
-OptionManagerClient.prototype.send_getToolchains = function(callback) {
+OptionManagerClient.prototype.send_getToolchains = function() {
+  var output = new this.pClass(this.output);
   var args = new OptionManager_getToolchains_args();
   try {
-    this.output.writeMessageBegin('getToolchains', Thrift.MessageType.CALL, this.seqid);
-    args.write(this.output);
-    this.output.writeMessageEnd();
-    if (callback) {
-      var self = this;
-      this.output.getTransport().flush(true, function() {
-        var result = null;
-        try {
-          result = self.recv_getToolchains();
-        } catch (e) {
-          result = e;
-        }
-        callback(result);
-      });
-    } else {
-      return this.output.getTransport().flush();
-    }
+    output.writeMessageBegin('getToolchains', Thrift.MessageType.CALL, this.seqid());
+    args.write(output);
+    output.writeMessageEnd();
+    return this.output.flush();
   }
   catch (e) {
-    if (typeof this.output.getTransport().reset === 'function') {
-      this.output.getTransport().reset();
+    delete this._reqs[this.seqid()];
+    if (typeof output.reset === 'function') {
+      output.reset();
     }
     throw e;
   }
 };
 
-OptionManagerClient.prototype.recv_getToolchains = function() {
-  var ret = this.input.readMessageBegin();
-  var mtype = ret.mtype;
+OptionManagerClient.prototype.recv_getToolchains = function(input,mtype,rseqid) {
+  var callback = this._reqs[rseqid] || function() {};
+  delete this._reqs[rseqid];
   if (mtype == Thrift.MessageType.EXCEPTION) {
     var x = new Thrift.TApplicationException();
-    x.read(this.input);
-    this.input.readMessageEnd();
-    throw x;
+    x.read(input);
+    input.readMessageEnd();
+    return callback(x);
   }
   var result = new OptionManager_getToolchains_result();
-  result.read(this.input);
-  this.input.readMessageEnd();
+  result.read(input);
+  input.readMessageEnd();
 
   if (null !== result.e) {
-    throw result.e;
+    return callback(result.e);
   }
   if (null !== result.success) {
-    return result.success;
+    return callback(null, result.success);
   }
-  throw 'getToolchains failed: unknown result';
+  return callback('getToolchains failed: unknown result');
+};
+var OptionManagerProcessor = exports.Processor = function(handler) {
+  this._handler = handler;
+};
+OptionManagerProcessor.prototype.process = function(input, output) {
+  var r = input.readMessageBegin();
+  if (this['process_' + r.fname]) {
+    return this['process_' + r.fname].call(this, r.rseqid, input, output);
+  } else {
+    input.skip(Thrift.Type.STRUCT);
+    input.readMessageEnd();
+    var x = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN_METHOD, 'Unknown function ' + r.fname);
+    output.writeMessageBegin(r.fname, Thrift.MessageType.EXCEPTION, r.rseqid);
+    x.write(output);
+    output.writeMessageEnd();
+    output.flush();
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionDefinition = function(seqid, input, output) {
+  var args = new OptionManager_getOptionDefinition_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionDefinition.length === 1) {
+    Q.fcall(this._handler.getOptionDefinition.bind(this._handler),
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionDefinition_result({success: result});
+      output.writeMessageBegin("getOptionDefinition", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionDefinition_result(err);
+        output.writeMessageBegin("getOptionDefinition", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionDefinition", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionDefinition(args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionDefinition_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionDefinition", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionDefinition", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_addConfiguration = function(seqid, input, output) {
+  var args = new OptionManager_addConfiguration_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.addConfiguration.length === 1) {
+    Q.fcall(this._handler.addConfiguration.bind(this._handler),
+      args.config
+    ).then(function(result) {
+      var result_obj = new OptionManager_addConfiguration_result({success: result});
+      output.writeMessageBegin("addConfiguration", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_addConfiguration_result(err);
+        output.writeMessageBegin("addConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.addConfiguration(args.config, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_addConfiguration_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("addConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_addConfigurationPresentation = function(seqid, input, output) {
+  var args = new OptionManager_addConfigurationPresentation_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.addConfigurationPresentation.length === 1) {
+    Q.fcall(this._handler.addConfigurationPresentation.bind(this._handler),
+      args.configPresentation
+    ).then(function(result) {
+      var result_obj = new OptionManager_addConfigurationPresentation_result({success: result});
+      output.writeMessageBegin("addConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_addConfigurationPresentation_result(err);
+        output.writeMessageBegin("addConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addConfigurationPresentation", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.addConfigurationPresentation(args.configPresentation, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_addConfigurationPresentation_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("addConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addConfigurationPresentation", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getConfigurationPresentation = function(seqid, input, output) {
+  var args = new OptionManager_getConfigurationPresentation_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getConfigurationPresentation.length === 1) {
+    Q.fcall(this._handler.getConfigurationPresentation.bind(this._handler),
+      args.configId
+    ).then(function(result) {
+      var result_obj = new OptionManager_getConfigurationPresentation_result({success: result});
+      output.writeMessageBegin("getConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getConfigurationPresentation_result(err);
+        output.writeMessageBegin("getConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getConfigurationPresentation", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getConfigurationPresentation(args.configId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getConfigurationPresentation_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getConfigurationPresentation", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_removeConfigurationPresentation = function(seqid, input, output) {
+  var args = new OptionManager_removeConfigurationPresentation_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.removeConfigurationPresentation.length === 1) {
+    Q.fcall(this._handler.removeConfigurationPresentation.bind(this._handler),
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_removeConfigurationPresentation_result({success: result});
+      output.writeMessageBegin("removeConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_removeConfigurationPresentation_result(err);
+        output.writeMessageBegin("removeConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeConfigurationPresentation", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.removeConfigurationPresentation(args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_removeConfigurationPresentation_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("removeConfigurationPresentation", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeConfigurationPresentation", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionConfiguration = function(seqid, input, output) {
+  var args = new OptionManager_getOptionConfiguration_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionConfiguration.length === 1) {
+    Q.fcall(this._handler.getOptionConfiguration.bind(this._handler),
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionConfiguration_result({success: result});
+      output.writeMessageBegin("getOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionConfiguration_result(err);
+        output.writeMessageBegin("getOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionConfiguration(args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionConfiguration_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_removeOptionConfiguration = function(seqid, input, output) {
+  var args = new OptionManager_removeOptionConfiguration_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.removeOptionConfiguration.length === 1) {
+    Q.fcall(this._handler.removeOptionConfiguration.bind(this._handler),
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_removeOptionConfiguration_result({success: result});
+      output.writeMessageBegin("removeOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_removeOptionConfiguration_result(err);
+        output.writeMessageBegin("removeOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeOptionConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.removeOptionConfiguration(args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_removeOptionConfiguration_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("removeOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeOptionConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_verifyOptionConfiguration = function(seqid, input, output) {
+  var args = new OptionManager_verifyOptionConfiguration_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.verifyOptionConfiguration.length === 1) {
+    Q.fcall(this._handler.verifyOptionConfiguration.bind(this._handler),
+      args.config
+    ).then(function(result) {
+      var result_obj = new OptionManager_verifyOptionConfiguration_result({success: result});
+      output.writeMessageBegin("verifyOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+      output.writeMessageBegin("verifyOptionConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.verifyOptionConfiguration(args.config, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined')) {
+        result_obj = new OptionManager_verifyOptionConfiguration_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("verifyOptionConfiguration", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("verifyOptionConfiguration", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getTool = function(seqid, input, output) {
+  var args = new OptionManager_getTool_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getTool.length === 1) {
+    Q.fcall(this._handler.getTool.bind(this._handler),
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getTool_result({success: result});
+      output.writeMessageBegin("getTool", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getTool_result(err);
+        output.writeMessageBegin("getTool", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getTool", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getTool(args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getTool_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getTool", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getTool", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getToolCommandLine = function(seqid, input, output) {
+  var args = new OptionManager_getToolCommandLine_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getToolCommandLine.length === 2) {
+    Q.fcall(this._handler.getToolCommandLine.bind(this._handler),
+      args.configId,
+      args.toolId
+    ).then(function(result) {
+      var result_obj = new OptionManager_getToolCommandLine_result({success: result});
+      output.writeMessageBegin("getToolCommandLine", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getToolCommandLine_result(err);
+        output.writeMessageBegin("getToolCommandLine", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getToolCommandLine", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getToolCommandLine(args.configId, args.toolId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getToolCommandLine_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getToolCommandLine", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getToolCommandLine", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionValue = function(seqid, input, output) {
+  var args = new OptionManager_getOptionValue_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionValue.length === 2) {
+    Q.fcall(this._handler.getOptionValue.bind(this._handler),
+      args.configId,
+      args.optionId
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionValue_result({success: result});
+      output.writeMessageBegin("getOptionValue", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionValue_result(err);
+        output.writeMessageBegin("getOptionValue", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValue", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionValue(args.configId, args.optionId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionValue_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionValue", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValue", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionValueAsString = function(seqid, input, output) {
+  var args = new OptionManager_getOptionValueAsString_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionValueAsString.length === 2) {
+    Q.fcall(this._handler.getOptionValueAsString.bind(this._handler),
+      args.configId,
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionValueAsString_result({success: result});
+      output.writeMessageBegin("getOptionValueAsString", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionValueAsString_result(err);
+        output.writeMessageBegin("getOptionValueAsString", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsString", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionValueAsString(args.configId, args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionValueAsString_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionValueAsString", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsString", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionValueAsBoolean = function(seqid, input, output) {
+  var args = new OptionManager_getOptionValueAsBoolean_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionValueAsBoolean.length === 2) {
+    Q.fcall(this._handler.getOptionValueAsBoolean.bind(this._handler),
+      args.configId,
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionValueAsBoolean_result({success: result});
+      output.writeMessageBegin("getOptionValueAsBoolean", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionValueAsBoolean_result(err);
+        output.writeMessageBegin("getOptionValueAsBoolean", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsBoolean", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionValueAsBoolean(args.configId, args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionValueAsBoolean_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionValueAsBoolean", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsBoolean", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionValueAsEnumerated = function(seqid, input, output) {
+  var args = new OptionManager_getOptionValueAsEnumerated_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionValueAsEnumerated.length === 2) {
+    Q.fcall(this._handler.getOptionValueAsEnumerated.bind(this._handler),
+      args.configId,
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionValueAsEnumerated_result({success: result});
+      output.writeMessageBegin("getOptionValueAsEnumerated", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionValueAsEnumerated_result(err);
+        output.writeMessageBegin("getOptionValueAsEnumerated", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsEnumerated", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionValueAsEnumerated(args.configId, args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionValueAsEnumerated_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionValueAsEnumerated", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsEnumerated", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getOptionValueAsStringList = function(seqid, input, output) {
+  var args = new OptionManager_getOptionValueAsStringList_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getOptionValueAsStringList.length === 2) {
+    Q.fcall(this._handler.getOptionValueAsStringList.bind(this._handler),
+      args.configId,
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_getOptionValueAsStringList_result({success: result});
+      output.writeMessageBegin("getOptionValueAsStringList", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getOptionValueAsStringList_result(err);
+        output.writeMessageBegin("getOptionValueAsStringList", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsStringList", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getOptionValueAsStringList(args.configId, args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getOptionValueAsStringList_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getOptionValueAsStringList", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getOptionValueAsStringList", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getEnumeratedType = function(seqid, input, output) {
+  var args = new OptionManager_getEnumeratedType_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getEnumeratedType.length === 1) {
+    Q.fcall(this._handler.getEnumeratedType.bind(this._handler),
+      args.enumeratedTypeId
+    ).then(function(result) {
+      var result_obj = new OptionManager_getEnumeratedType_result({success: result});
+      output.writeMessageBegin("getEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getEnumeratedType_result(err);
+        output.writeMessageBegin("getEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getEnumeratedType", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getEnumeratedType(args.enumeratedTypeId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getEnumeratedType_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getEnumeratedType", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_evaluateCondition = function(seqid, input, output) {
+  var args = new OptionManager_evaluateCondition_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.evaluateCondition.length === 2) {
+    Q.fcall(this._handler.evaluateCondition.bind(this._handler),
+      args.conditionId,
+      args.configurationId
+    ).then(function(result) {
+      var result_obj = new OptionManager_evaluateCondition_result({success: result});
+      output.writeMessageBegin("evaluateCondition", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_evaluateCondition_result(err);
+        output.writeMessageBegin("evaluateCondition", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("evaluateCondition", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.evaluateCondition(args.conditionId, args.configurationId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_evaluateCondition_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("evaluateCondition", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("evaluateCondition", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_evaluateEnumeratedOptionFilter = function(seqid, input, output) {
+  var args = new OptionManager_evaluateEnumeratedOptionFilter_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.evaluateEnumeratedOptionFilter.length === 3) {
+    Q.fcall(this._handler.evaluateEnumeratedOptionFilter.bind(this._handler),
+      args.filterId,
+      args.configurationId,
+      args.optionId
+    ).then(function(result) {
+      var result_obj = new OptionManager_evaluateEnumeratedOptionFilter_result({success: result});
+      output.writeMessageBegin("evaluateEnumeratedOptionFilter", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_evaluateEnumeratedOptionFilter_result(err);
+        output.writeMessageBegin("evaluateEnumeratedOptionFilter", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("evaluateEnumeratedOptionFilter", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.evaluateEnumeratedOptionFilter(args.filterId, args.configurationId, args.optionId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_evaluateEnumeratedOptionFilter_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("evaluateEnumeratedOptionFilter", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("evaluateEnumeratedOptionFilter", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_addOptionDefinition = function(seqid, input, output) {
+  var args = new OptionManager_addOptionDefinition_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.addOptionDefinition.length === 1) {
+    Q.fcall(this._handler.addOptionDefinition.bind(this._handler),
+      args.optionDefinition
+    ).then(function(result) {
+      var result_obj = new OptionManager_addOptionDefinition_result({success: result});
+      output.writeMessageBegin("addOptionDefinition", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_addOptionDefinition_result(err);
+        output.writeMessageBegin("addOptionDefinition", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addOptionDefinition", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.addOptionDefinition(args.optionDefinition, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_addOptionDefinition_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("addOptionDefinition", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addOptionDefinition", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_removeOption = function(seqid, input, output) {
+  var args = new OptionManager_removeOption_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.removeOption.length === 1) {
+    Q.fcall(this._handler.removeOption.bind(this._handler),
+      args.optionId
+    ).then(function(result) {
+      var result_obj = new OptionManager_removeOption_result({success: result});
+      output.writeMessageBegin("removeOption", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_removeOption_result(err);
+        output.writeMessageBegin("removeOption", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeOption", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.removeOption(args.optionId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_removeOption_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("removeOption", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeOption", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_addTool = function(seqid, input, output) {
+  var args = new OptionManager_addTool_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.addTool.length === 1) {
+    Q.fcall(this._handler.addTool.bind(this._handler),
+      args.tool
+    ).then(function(result) {
+      var result_obj = new OptionManager_addTool_result({success: result});
+      output.writeMessageBegin("addTool", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_addTool_result(err);
+        output.writeMessageBegin("addTool", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addTool", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.addTool(args.tool, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_addTool_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("addTool", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addTool", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_removeTool = function(seqid, input, output) {
+  var args = new OptionManager_removeTool_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.removeTool.length === 1) {
+    Q.fcall(this._handler.removeTool.bind(this._handler),
+      args.id
+    ).then(function(result) {
+      var result_obj = new OptionManager_removeTool_result({success: result});
+      output.writeMessageBegin("removeTool", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_removeTool_result(err);
+        output.writeMessageBegin("removeTool", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeTool", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.removeTool(args.id, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_removeTool_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("removeTool", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeTool", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_addEnumeratedType = function(seqid, input, output) {
+  var args = new OptionManager_addEnumeratedType_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.addEnumeratedType.length === 1) {
+    Q.fcall(this._handler.addEnumeratedType.bind(this._handler),
+      args.type
+    ).then(function(result) {
+      var result_obj = new OptionManager_addEnumeratedType_result({success: result});
+      output.writeMessageBegin("addEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_addEnumeratedType_result(err);
+        output.writeMessageBegin("addEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addEnumeratedType", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.addEnumeratedType(args.type, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_addEnumeratedType_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("addEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addEnumeratedType", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_removeEnumeratedType = function(seqid, input, output) {
+  var args = new OptionManager_removeEnumeratedType_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.removeEnumeratedType.length === 1) {
+    Q.fcall(this._handler.removeEnumeratedType.bind(this._handler),
+      args.typeId
+    ).then(function(result) {
+      var result_obj = new OptionManager_removeEnumeratedType_result({success: result});
+      output.writeMessageBegin("removeEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_removeEnumeratedType_result(err);
+        output.writeMessageBegin("removeEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeEnumeratedType", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.removeEnumeratedType(args.typeId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_removeEnumeratedType_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("removeEnumeratedType", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeEnumeratedType", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_addToolchain = function(seqid, input, output) {
+  var args = new OptionManager_addToolchain_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.addToolchain.length === 1) {
+    Q.fcall(this._handler.addToolchain.bind(this._handler),
+      args.toolchain
+    ).then(function(result) {
+      var result_obj = new OptionManager_addToolchain_result({success: result});
+      output.writeMessageBegin("addToolchain", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_addToolchain_result(err);
+        output.writeMessageBegin("addToolchain", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addToolchain", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.addToolchain(args.toolchain, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_addToolchain_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("addToolchain", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("addToolchain", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_removeToolchain = function(seqid, input, output) {
+  var args = new OptionManager_removeToolchain_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.removeToolchain.length === 1) {
+    Q.fcall(this._handler.removeToolchain.bind(this._handler),
+      args.toolchainId
+    ).then(function(result) {
+      var result_obj = new OptionManager_removeToolchain_result({success: result});
+      output.writeMessageBegin("removeToolchain", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_removeToolchain_result(err);
+        output.writeMessageBegin("removeToolchain", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeToolchain", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.removeToolchain(args.toolchainId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_removeToolchain_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("removeToolchain", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("removeToolchain", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getToolchain = function(seqid, input, output) {
+  var args = new OptionManager_getToolchain_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getToolchain.length === 1) {
+    Q.fcall(this._handler.getToolchain.bind(this._handler),
+      args.toolchainId
+    ).then(function(result) {
+      var result_obj = new OptionManager_getToolchain_result({success: result});
+      output.writeMessageBegin("getToolchain", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getToolchain_result(err);
+        output.writeMessageBegin("getToolchain", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getToolchain", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getToolchain(args.toolchainId, function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getToolchain_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getToolchain", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getToolchain", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
+};
+OptionManagerProcessor.prototype.process_getToolchains = function(seqid, input, output) {
+  var args = new OptionManager_getToolchains_args();
+  args.read(input);
+  input.readMessageEnd();
+  if (this._handler.getToolchains.length === 0) {
+    Q.fcall(this._handler.getToolchains.bind(this._handler)
+    ).then(function(result) {
+      var result_obj = new OptionManager_getToolchains_result({success: result});
+      output.writeMessageBegin("getToolchains", Thrift.MessageType.REPLY, seqid);
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    }).catch(function (err) {
+      var result;
+      if (err instanceof ttypes.OptionError) {
+        result = new OptionManager_getToolchains_result(err);
+        output.writeMessageBegin("getToolchains", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getToolchains", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  } else {
+    this._handler.getToolchains(function (err, result) {
+      var result_obj;
+      if ((err === null || typeof err === 'undefined') || err instanceof ttypes.OptionError) {
+        result_obj = new OptionManager_getToolchains_result((err !== null || typeof err === 'undefined') ? err : {success: result});
+        output.writeMessageBegin("getToolchains", Thrift.MessageType.REPLY, seqid);
+      } else {
+        result_obj = new Thrift.TApplicationException(Thrift.TApplicationExceptionType.UNKNOWN, err.message);
+        output.writeMessageBegin("getToolchains", Thrift.MessageType.EXCEPTION, seqid);
+      }
+      result_obj.write(output);
+      output.writeMessageEnd();
+      output.flush();
+    });
+  }
 };
