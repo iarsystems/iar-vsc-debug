@@ -83,10 +83,17 @@ export namespace ConfigResolutionCommon {
             parts.driverOptions = parts.driverOptions.map(makeRelative);
             parts.deviceMacros  = parts.deviceMacros.map(makeRelative);
             parts.setupMacros   = parts.setupMacros.map(makeRelative);
+            parts.plugins       = parts.plugins.map(makeRelative);
             if (parts.flashLoader) {
                 parts.flashLoader   = makeRelative(parts.flashLoader);
             }
         }
+
+        // Remove libsupport plugin(s), since we use our own, and e.g armbat
+        parts.plugins = parts.plugins.filter(plugin => {
+            return !/libsupport\w*\.(dll|so)$/i.test(plugin) && !/bat.(dll|so)$/.test(plugin);
+        });
+
 
         // Assemble the configuration
         const config: vscode.DebugConfiguration & CSpyLaunchRequestArguments = {
@@ -102,6 +109,7 @@ export namespace ConfigResolutionCommon {
             projectConfiguration: parts.configuration,
             driverOptions: parts.driverOptions,
             buildBeforeDebugging,
+            plugins: parts.plugins,
         };
 
         if (parts.setupMacros.length > 0) {
@@ -114,14 +122,6 @@ export namespace ConfigResolutionCommon {
                 deviceMacros: parts.deviceMacros,
                 flashLoader: parts.flashLoader,
             };
-        }
-
-        // Remove libsupport plugin(s), since we use our own, and e.g armbat
-        parts.plugins = parts.plugins.filter(plugin => {
-            return !/libsupport\w*\.(dll|so)$/i.test(plugin) && !/bat.(dll|so)$/.test(plugin);
-        });
-        if (parts.plugins.length > 0) {
-            config.plugins = parts.plugins.map(basename);
         }
 
         return config;
