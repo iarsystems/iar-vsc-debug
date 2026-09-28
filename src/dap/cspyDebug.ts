@@ -576,7 +576,7 @@ export class CSpyDebugSession extends LoggingDebugSession {
         if (args.leaveTargetRunning && !supports(WorkbenchFeatures.LeaveTargetRunning)) {
             this.sendEvent(new OutputEvent("Leave target running requires C-SPY version " + WorkbenchFeatures.LeaveTargetRunning.baseVersion.join(".") + "\n"));
         }
-        if (args.args && !supports(WorkbenchFeatures.ProgramArgs)) {
+        if (args.args?.length && !supports(WorkbenchFeatures.ProgramArgs)) {
             this.sendEvent(new OutputEvent("Setting program args requires C-SPY version " + WorkbenchFeatures.ProgramArgs.baseVersion.join(".") + "\n"));
         }
         if (args.macroParams && !supports(WorkbenchFeatures.MacroParams)) {
