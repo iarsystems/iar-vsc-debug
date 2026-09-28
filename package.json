@@ -51,7 +51,7 @@
 		"async-mutex": "^0.3.2",
 		"await-notify": "1.0.1",
 		"color": "^4.2.3",
-		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#6ba25470f7f55a9fd1fedcd5e48234af24aab123",
+		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#ad5451e8d4cc27c5f53e3113f7ecad54c9e5c72d",
 		"thrift": "^0.24.0",
 		"xmlbuilder2": "^4.0.3"
 	},
@@ -78,10 +78,10 @@
 		"iar-vsc-common-testutils": "git@github.com:IARSystems/iar-vsc-common-testutils.git#3ec3d4c2a1e43dfc7547eeee816428b0af42c360",
 		"jsdom": "^28.1.0",
 		"lint-staged": "^15.2.9",
-		"markdownlint-cli": "^0.48.0",
+		"markdownlint-cli": "^0.49.1",
 		"mocha": "^11.7.5",
 		"prettier": "^3.3.2",
-		"prettier-eslint": "^16.3.0",
+		"prettier-eslint": "^17.1.2",
 		"typescript": "^5.8.3",
 		"typescript-eslint": "^8.0.0",
 		"vite": "^8.3.0"
@@ -102,7 +102,7 @@
 		"test-compile": "tsc -p ./src && tsc -p ./webviews/test && npm run vite",
 		"webview-tests-compile": "cp ./webviews/listwindow/thrift ./out/webviews/listwindow/thrift -r && npm run test-compile",
 		"webview-tests": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js",
-		"webview-tests-junit": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js --reporter mocha-junit-reporter -reporter-options mochaFile=./test-results-webviews.xml --reporter-options rootSuiteTitle=Webviews --reporter-options useFullSuiteTitle=true --report-options jenkinsMode=true",
+		"webview-tests-junit": "npm run test-compile && node node_modules/mocha/bin/mocha --ui tdd out/webviews/**/*.test.js --reporter mocha-junit-reporter --reporter-options mochaFile=./test-results-webviews.xml --reporter-options rootSuiteTitle=Webviews --reporter-options useFullSuiteTitle=true --reporter-options jenkinsMode=true",
 		"prepare": "husky install",
 		"generate-sbom": "cyclonedx-npm --omit dev --package-lock-only --sv 1.6 --of json -o iar-vsc-debug.sbom.json"
 	},
