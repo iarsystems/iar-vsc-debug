@@ -920,8 +920,7 @@
 								"type": "array",
 								"description": "The set of plugins to be loaded during the debug session. Provided as full paths to .dll/.so, e.g.,\"D:\\iar\\ewarm-9.60.3\\arm\\plugins\\rtos\\FreeRTOS\\FreeRTOSArmPlugin.dll\"",
 								"items": {
-									"type": "string",
-									"format": "uri"
+									"type": "string"
 								},
 								"default": []
 							},
@@ -1222,8 +1221,7 @@
 								"type": "array",
 								"description": "The set of plugins to be loaded during the debug session.",
 								"items": {
-									"type": "string",
-									"format": "uri"
+									"type": "string"
 								},
 								"default": []
 							},
