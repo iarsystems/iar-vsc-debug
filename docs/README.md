@@ -4,7 +4,7 @@ The IAR C-SPY Debug extension lets you perform basic debugging of an existing IA
 
 For more information about debugging a stand-alone application, see [Debugging a stand-alone application](#debuggingstandaloneprogram).
 
-To debug an IAR Embedded Workbench (`.ewp`) project, we highly recommend also installing the [IAR Build](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-vsc) extension. This extension will automatically provide debug configurations for your project.
+To debug an IAR Embedded Workbench (`.ewp`) project, we highly recommend also installing the [IAR Build](https://marketplace.visualstudio.com/items?itemName=iarsystems.iar-build) extension. This extension will automatically provide debug configurations for your project.
 
 To debug a project without the IAR Build extension, you must manually provide a debug configuration. For information, see [The launch.json format](#launch-json-format). The descriptions in this guide assume that you have installed the IAR Build extension.
 
