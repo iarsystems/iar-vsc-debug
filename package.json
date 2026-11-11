@@ -852,12 +852,12 @@
 									"TI XDS",
 									"TI MSP-FET",
 									"E2/E2 Lite",
-									"Renesas E1",
-									"Renesas E2",
-									"Renesas E20",
+									"E1",
+									"E2",
+									"E20",
 									"E1 / E20",
 									"E2 Lite / EZ-CUBE2",
-									"Renesas E2 Lite / E2 On-board",
+									"E2 Lite / E2 On-board",
 									"EZ-CUBE",
 									"EZ-CUBE2",
 									"IECUBE",
@@ -868,7 +868,8 @@
 									"JTAGICE mkII",
 									"Dragon",
 									"Power Debugger",
-									"FET Debugger"
+									"FET Debugger",
+									"J-Link"
 								],
 								"enumDescriptions": [
 									"Arm/AVR/RH850/RISC-V/RL78/RX/MSP430",
@@ -900,7 +901,8 @@
 									"AVR",
 									"AVR",
 									"AVR",
-									"MSP430"
+									"MSP430",
+									"RX"
 								]
 							},
 							"driverOptions": {
@@ -1090,12 +1092,12 @@
 									"TI XDS",
 									"TI MSP-FET",
 									"E2/E2 Lite",
-									"Renesas E1",
-									"Renesas E2",
-									"Renesas E20",
+									"E1",
+									"E2",
+									"E20",
 									"E1 / E20",
 									"E2 Lite / EZ-CUBE2",
-									"Renesas E2 Lite / E2 On-board",
+									"E2 Lite / E2 On-board",
 									"EZ-CUBE",
 									"EZ-CUBE2",
 									"IECUBE",
@@ -1106,7 +1108,8 @@
 									"JTAGICE mkII",
 									"Dragon",
 									"Power Debugger",
-									"FET Debugger"
+									"FET Debugger",
+									"J-Link"
 								],
 								"enumDescriptions": [
 									"Arm/AVR/RH850/RISC-V/RL78/RX/MSP430",
@@ -1138,7 +1141,8 @@
 									"AVR",
 									"AVR",
 									"AVR",
-									"MSP430"
+									"MSP430",
+									"RX"
 								]
 							},
 							"driverOptions": {
