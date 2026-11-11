@@ -207,7 +207,7 @@ const TEMPLATES: Array<vscode.DebugConfiguration & PartialCSpyLaunchRequestArgum
         workbenchPath: "${command:iar-config.toolchain} for an iar-build project or path to EW root.",
         projectPath: "${command:iar-config.project-file} for an iar-build project or ${workspaceFolder} otherwise.",
         projectConfiguration: "${command:iar-config.project-configuration} for an iar-build project. Remove this for other project types.",
-        driver: CSpyDriver.DriverNames.JLINK,
+        driver: CSpyDriver.DriverNames.JLINK_JTRACE,
         driverOptions: [
             "--endian=little",
             "--cpu=<CPU-NAME>",
