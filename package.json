@@ -51,7 +51,7 @@
 		"async-mutex": "^0.3.2",
 		"await-notify": "1.0.1",
 		"color": "^4.2.3",
-		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#ad5451e8d4cc27c5f53e3113f7ecad54c9e5c72d",
+		"iar-vsc-common": "git@github.com:IARSystems/iar-vsc-common.git#1ac89ef3f1585fe879f1c0ec8f5a51a4e2ade598",
 		"thrift": "^0.24.0",
 		"xmlbuilder2": "^4.0.3"
 	},
