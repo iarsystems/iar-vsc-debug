@@ -56,7 +56,7 @@
 		"xmlbuilder2": "^4.0.3"
 	},
 	"devDependencies": {
-		"@cyclonedx/cyclonedx-npm": "^6.0.1",
+		"@cyclonedx/cyclonedx-npm": "^7.0.1",
 		"@eslint/js": "^10.0.0",
 		"@testing-library/dom": "^10.3.2",
 		"@testing-library/user-event": "^14.5.2",
@@ -78,8 +78,8 @@
 		"iar-vsc-common-testutils": "git@github.com:IARSystems/iar-vsc-common-testutils.git#3ec3d4c2a1e43dfc7547eeee816428b0af42c360",
 		"jsdom": "^28.1.0",
 		"lint-staged": "^15.2.9",
-		"markdownlint-cli": "^0.49.1",
-		"mocha": "^11.7.5",
+		"markdownlint-cli": "^0.50.1",
+		"mocha": "^11.4.0",
 		"prettier": "^3.3.2",
 		"prettier-eslint": "^17.1.2",
 		"typescript": "^5.8.3",
